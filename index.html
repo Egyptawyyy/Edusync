@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EduSync">
+<title>EduSync Family</title>
+<link rel="icon" id="favicon" href="">
+<style>
+  :root{--bg:#f3f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--primary:#4f46e5;--primary-h:#4338ca;--primary-soft:#eef2ff;--success:#059669;--success-soft:#ecfdf5;--warning:#d97706;--warning-soft:#fffbeb;--danger:#e11d48;--danger-soft:#fff1f2;--shadow:0 2px 10px rgba(15,23,42,.05)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Tahoma,Arial,sans-serif;line-height:1.45;overflow-x:hidden}
+  button,input,select,textarea{font-family:inherit;touch-action:manipulation}
+  button{cursor:pointer;border:none;background:none;color:inherit;transition:transform .08s,background-color .15s,opacity .15s}
+  button:active{transform:scale(.97)}
+  .hidden{display:none!important}
+  .center{text-align:center}
+
+  /* Header */
+  .app-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+  .container{max-width:760px;margin:0 auto}
+  .header-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand-logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;box-shadow:0 3px 8px rgba(79,70,229,.25)}
+  .brand-title{font-size:15px;font-weight:800;margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .brand-sub{font-size:11px;color:var(--muted)}
+  .sync-pill{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;border:1px solid}
+  .sync-pill.local{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
+  .sync-pill.live{background:var(--success-soft);color:var(--success);border-color:#a7f3d0}
+  .sync-pill.connecting{background:var(--warning-soft);color:var(--warning);border-color:#fde68a}
+  .sync-pill.offline,.sync-pill.error{background:var(--danger-soft);color:var(--danger);border-color:#fecdd3}
+  .sync-pill.live .dot{animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.3}}
+  .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+  .header-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+  .icon-btn{min-height:38px;min-width:38px;padding:0 10px;border-radius:11px;background:#f1f5f9;color:var(--text);font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:5px;position:relative}
+  .icon-btn.green{background:var(--success);color:#fff}
+  .badge-count{position:absolute;top:-5px;inset-inline-end:-5px;background:var(--danger);color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+  .role-bar{display:flex;align-items:center;gap:6px;background:#f1f5f9;padding:5px;border-radius:14px;overflow-x:auto;scrollbar-width:none}
+  .role-bar::-webkit-scrollbar{display:none}
+  .role-tab{min-height:38px;padding:4px 12px;border-radius:10px;font-size:13px;font-weight:700;color:#475569;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;flex-shrink:0}
+  .role-tab.active{background:#fff;color:var(--primary);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .avatar-mini{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#e0e7ff;flex-shrink:0;line-height:1}
+  .avatar-img{border-radius:50%;object-fit:cover;flex-shrink:0}
+
+  /* Layout */
+  .main-wrap{max-width:760px;margin:0 auto;padding:14px 14px 90px}
+  .view{display:flex;flex-direction:column;gap:14px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+  .btn{min-height:44px;padding:8px 16px;border-radius:13px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+  .btn-sm{min-height:36px;padding:6px 12px;border-radius:10px;font-size:12px}
+  .btn-primary{background:var(--primary);color:#fff;box-shadow:0 3px 10px rgba(79,70,229,.22)}
+  .btn-success{background:var(--success);color:#fff}
+  .btn-warning{background:var(--warning-soft);color:#92400e;border:1px solid #fde68a}
+  .btn-danger{background:var(--danger-soft);color:#9f1239;border:1px solid #fecdd3}
+  .btn-ghost{background:#f1f5f9;color:#1e293b}
+  .btn-claim{background:#f59e0b;color:#fff;width:100%}
+  .w100{width:100%}
+  .row{display:flex;gap:6px;align-items:center}
+  .row.wrap{flex-wrap:wrap}
+  .muted-sm{font-size:12px;color:var(--muted)}
+  .b{font-weight:800;font-size:13px}
+  .notice{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:16px;padding:12px 14px;flex-wrap:wrap}
+  .notice.info{background:var(--primary-soft);border:1px solid #c7d2fe}
+  .notice.warn{background:var(--warning-soft);border:1px solid #fde68a;color:#92400e}
+  .notice.small{font-size:12px;font-weight:600;margin-bottom:10px}
+
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+  @media(max-width:480px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+  .stat-box{background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:10px 12px;text-align:start}
+  .stat-box.amber{background:var(--warning-soft);border-color:#fde68a}
+  .stat-box.purple{background:#faf5ff;border-color:#e9d5ff}
+  .stat-box.green{background:var(--success-soft);border-color:#a7f3d0}
+  .stat-label{font-size:11px;font-weight:700;color:var(--muted)}
+  .stat-num{font-size:22px;font-weight:900;margin-top:2px}
+  .parent-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .parent-actions .btn-primary{flex:1;min-width:170px}
+
+  .kid-cards{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}
+  .kid-cards::-webkit-scrollbar{display:none}
+  .kid-card{min-width:118px;background:#fff;border:2px solid var(--border);border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:3px;flex-shrink:0;box-shadow:var(--shadow)}
+  .kid-card.active{border-color:var(--primary);background:var(--primary-soft)}
+  .kc-name{font-weight:800;font-size:13px}
+  .kc-stars{font-size:12px;font-weight:800;color:#b45309}
+  .kc-meta{font-size:11px;color:var(--muted)}
+
+  .chips-row{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .chips-row::-webkit-scrollbar{display:none}
+  .chips-wrap{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{min-height:36px;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;background:#fff;color:#334155;border:1px solid var(--border);white-space:nowrap;flex-shrink:0}
+  .chip.active{background:#0f172a;color:#fff;border-color:#0f172a}
+
+  /* Task cards */
+  .task-list{display:flex;flex-direction:column;gap:12px}
+  .task-card{background:#fff;border:1px solid var(--border);border-inline-start:5px solid #6366f1;border-radius:18px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px}
+  .task-card.st-inprogress{border-inline-start-color:#0ea5e9}
+  .task-card.st-submitted{border-inline-start-color:#f59e0b;background:#fffdf7}
+  .task-card.st-postponed{border-inline-start-color:#a855f7}
+  .task-card.st-returned{border-inline-start-color:#e11d48}
+  .task-card.st-approved{border-inline-start-color:#10b981}
+  .task-card.flash{animation:flash 1.8s}
+  @keyframes flash{0%,60%{box-shadow:0 0 0 4px #f59e0b}}
+  .task-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .tag-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .task-title{font-size:15px;font-weight:800}
+  .task-desc{font-size:12.5px;color:#475569;margin-top:3px;white-space:pre-wrap}
+  .subj{font-size:11px;font-weight:700;color:var(--muted)}
+  .pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  .pill-kid{background:#f1f5f9;color:#0f172a}
+  .pill-school{background:#e0e7ff;color:#3730a3}
+  .pill-tutoring{background:#f3e8ff;color:#6b21a8}
+  .pill-homework{background:#e0f2fe;color:#075985}
+  .pill-home{background:#dcfce7;color:#166534}
+  .pill-pending{background:#eef2ff;color:#3730a3}
+  .pill-inprogress{background:#e0f2fe;color:#075985}
+  .pill-submitted{background:#fef3c7;color:#92400e}
+  .pill-approved{background:#d1fae5;color:#065f46}
+  .pill-returned{background:#ffe4e6;color:#9f1239}
+  .pill-postponed{background:#f3e8ff;color:#6b21a8}
+  .reward-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .star-chip{background:#fef9c3;color:#854d0e;border-radius:999px;font-size:11.5px;font-weight:800;padding:4px 10px}
+  .prize-box{background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:12px;padding:5px 10px;font-size:12px;font-weight:700}
+  .info-box{border-radius:12px;padding:8px 11px;font-size:12.5px;display:flex;flex-direction:column;gap:5px}
+  .info-box.green{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46}
+  .info-box.blue{background:#eef2ff;border:1px solid #c7d2fe;color:#312e81}
+  .info-box.purple{background:#faf5ff;border:1px solid #e9d5ff;color:#6b21a8}
+  .link-btn{align-self:flex-start;font-size:12px;font-weight:800;color:var(--primary);background:var(--primary-soft);border-radius:10px;padding:6px 10px}
+  .task-footer{border-top:1px solid #f1f5f9;padding-top:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .btn-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .due{font-size:11.5px;font-weight:700;color:var(--primary);display:flex;flex-direction:column}
+  .due small{font-weight:600;color:var(--muted);font-size:10.5px}
+  .due.late{color:var(--danger)}
+  .due.ok{color:var(--success)}
+
+  /* Kid hero */
+  .kid-hero{border-radius:22px;padding:18px;color:#fff;background:linear-gradient(135deg,#0284c7,#4f46e5);box-shadow:0 8px 20px rgba(79,70,229,.22)}
+  .kid-hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .kid-avatar-lg{width:62px;height:62px;border-radius:50%;border:2px solid rgba(255,255,255,.65);background:rgba(255,255,255,.2);font-size:30px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+  .kid-avatar-lg img{width:100%;height:100%;object-fit:cover}
+  .grade-chip{background:rgba(255,255,255,.22);padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700}
+  .hero-name{margin:4px 0 2px;font-size:21px;font-weight:900}
+  .hero-sub{font-size:12px;opacity:.92}
+  .stars-card{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:8px 14px;text-align:center;flex-shrink:0}
+  .stars-num{font-size:20px;font-weight:900}
+  .stars-lbl{font-size:10px;font-weight:800;text-transform:uppercase}
+  .skills-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .skill-badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700}
+  .prog{margin-top:14px}
+  .progress-track{width:100%;height:9px;background:rgba(0,0,0,.22);border-radius:999px;overflow:hidden;margin-top:6px}
+  .progress-fill{height:100%;background:#fff;border-radius:999px;transition:width .35s}
+  .kid-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .kid-actions .btn{flex:1;min-width:150px}
+  .wallet-card{background:linear-gradient(135deg,#fffbeb,#fff7ed);border:2px solid #fde68a;border-radius:20px;padding:14px}
+  .wallet-h{font-size:14px;font-weight:800;color:#78350f}
+  .wallet-count{background:#fde68a;color:#78350f;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px}
+  .wallet-scroll{display:flex;gap:10px;overflow-x:auto;padding-top:8px;scrollbar-width:none}
+  .wallet-scroll::-webkit-scrollbar{display:none}
+  .prize-ticket{min-width:200px;background:#fff;border:1px solid #fcd34d;border-radius:15px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;flex-shrink:0}
+  .in-use{background:#d1fae5;color:#065f46;font-size:12px;font-weight:800;text-align:center;padding:7px;border-radius:10px}
+
+  /* Sheet (modal) */
+  .modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.6);display:flex;align-items:flex-end;justify-content:center}
+  .modal-box{background:#fff;width:100%;max-width:540px;border-radius:24px 24px 0 0;padding:18px;padding-bottom:max(18px,env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;box-shadow:0 20px 40px rgba(0,0,0,.25);animation:up .2s ease}
+  @keyframes up{from{transform:translateY(30px);opacity:.4}}
+  @media(min-width:600px){.modal-backdrop{align-items:center;padding:16px}.modal-box{border-radius:24px;padding:22px}}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:14px}
+  .modal-head h3{margin:0;font-size:17px;font-weight:800}
+  .form-group{margin-bottom:13px}
+  .form-label{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:5px}
+  .form-control{width:100%;min-height:42px;padding:9px 12px;border-radius:12px;border:1px solid #cbd5e1;font-size:15px;color:var(--text);background:#fff}
+  .form-control:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,70,229,.14)}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px}
+  .select-pill{min-height:42px;padding:7px 10px;border-radius:12px;border:2px solid var(--border);background:#fff;font-size:12px;font-weight:700;color:#334155;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+  .select-pill.selected{border-color:var(--primary);background:var(--primary-soft);color:#312e81}
+  .select-pill.prize-selected{border-color:#d97706;background:#fef3c7;color:#78350f}
+  .prize-area{background:#fffbeb;border:1px solid #fde68a;border-radius:16px;padding:12px}
+  .sheet-foot{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--border);padding-top:12px}
+
+  /* Photos */
+  .thumbs{display:flex;gap:8px;flex-wrap:wrap}
+  .thumb{width:72px;height:72px;border-radius:12px;object-fit:cover;border:1px solid var(--border);cursor:zoom-in;background:#f1f5f9;display:flex;align-items:center;justify-content:center}
+  .thumb-wrap{position:relative}
+  .thumb-x{position:absolute;top:-6px;inset-inline-end:-6px;width:24px;height:24px;border-radius:50%;background:var(--danger);color:#fff;font-size:11px;font-weight:800}
+  .add-photo{width:72px;height:72px;border-radius:12px;border:2px dashed #a5b4fc;background:var(--primary-soft);color:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;cursor:pointer}
+  .add-photo span{font-size:9.5px;font-weight:800;text-align:center;line-height:1.1}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:12px}
+  .gallery img,.ph-load{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:zoom-in;background:#f1f5f9}
+  .ph-load{display:flex;align-items:center;justify-content:center;font-size:22px}
+  .lightbox{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:12px}
+  .lightbox img{max-width:100%;max-height:100%;border-radius:8px}
+
+  /* Chat & notifications */
+  .chat-list{max-height:50vh;min-height:140px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px 10px}
+  .bubble{max-width:82%;align-self:flex-start;background:#f1f5f9;border-radius:14px;padding:8px 11px;font-size:14px;white-space:pre-wrap;word-break:break-word}
+  .bubble.me{align-self:flex-end;background:var(--primary);color:#fff}
+  .b-who{font-size:10.5px;font-weight:700;opacity:.75;margin-bottom:2px}
+  .chat-row{display:flex;gap:6px;border-top:1px solid var(--border);padding-top:10px}
+  .empty-sm{text-align:center;font-size:12.5px;color:var(--muted);padding:22px}
+  .notif-list{display:flex;flex-direction:column;gap:8px}
+  .notif-item{text-align:start;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:10px;width:100%}
+  .notif-item.unread{background:#eef2ff;border-color:#c7d2fe}
+  .tiny{font-size:10.5px;color:#94a3b8;margin-top:3px}
+
+  /* Kids editor */
+  .kids-editor{display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+  .kid-edit{background:#f8fafc;border:1px solid var(--border);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .ke-head{display:flex;justify-content:space-between;align-items:center;color:var(--primary);font-size:13px}
+  .ke-photo{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:8px}
+  .emoji-row{display:flex;gap:5px;flex-wrap:wrap}
+  .emoji-btn{width:36px;height:36px;border-radius:10px;font-size:19px;background:#fff;border:2px solid var(--border)}
+  .emoji-btn.on{border-color:var(--primary);background:var(--primary-soft)}
+
+  /* Settings & share */
+  .set-sec{border:1px solid var(--border);border-radius:16px;padding:12px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
+  .set-h{font-weight:800;font-size:14px}
+  .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;direction:ltr}
+  code{background:#f1f5f9;padding:2px 6px;border-radius:6px;font-weight:800;direction:ltr;display:inline-block}
+  .guide summary{font-weight:700;font-size:12.5px;color:var(--primary);cursor:pointer}
+  .guide ol{font-size:12.5px;padding-inline-start:18px;margin:8px 0}
+  .guide pre{background:#0f172a;color:#e2e8f0;font-size:11px;padding:10px;border-radius:10px;overflow-x:auto;direction:ltr;text-align:left}
+  .pin-input{text-align:center;font-size:24px;letter-spacing:10px;font-weight:800;margin-bottom:12px}
+  .share-item{background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:10px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
+  .share-top{display:flex;align-items:center;gap:8px}
+  .qr-box{background:#fff;border-radius:12px;padding:8px;text-align:center}
+  .qr-box img{max-width:100%;height:auto;image-rendering:pixelated}
+
+  /* Toasts */
+  .toast-stack{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:150;width:92%;max-width:440px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+  .toast{pointer-events:auto;background:#fff;border:1px solid var(--border);border-inline-start:5px solid var(--primary);border-radius:14px;padding:12px 14px;box-shadow:0 10px 25px rgba(15,23,42,.18);display:flex;align-items:flex-start;justify-content:space-between;gap:10px;animation:popIn .22s ease}
+  .toast.t-success{border-inline-start-color:var(--success)}
+  .toast.t-warn{border-inline-start-color:var(--warning)}
+  .toast.t-danger{border-inline-start-color:var(--danger)}
+  .toast-title{font-size:13px;font-weight:800}
+  .toast-msg{font-size:12px;color:#475569;margin-top:2px}
+  .toast-x{font-size:14px;color:#94a3b8;padding:2px 6px}
+  @keyframes popIn{from{transform:translateY(-14px);opacity:0}}
+  .confetti{position:fixed;top:-40px;z-index:200;pointer-events:none;animation:fall 1.9s ease-in forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<div id="toasts" class="toast-stack"></div>
+
+<header class="app-header">
+  <div class="container">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-logo">🎓</div>
+        <div style="min-width:0">
+          <h1 class="brand-title">
+            <span data-i18n="appTitle">EduSync Family</span>
+            <span id="sync-pill" class="sync-pill local"><span class="dot"></span><span id="sync-text"></span></span>
+          </h1>
+          <div class="brand-sub" data-i18n="appSub"></div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn green" id="btn-share" data-action="open-share">🔗</button>
+        <button type="button" class="icon-btn" id="btn-lang" data-action="toggle-lang">عربي</button>
+        <button type="button" class="icon-btn" data-action="open-notifs" aria-label="Notifications">🔔<span id="notif-badge" class="badge-count hidden">0</span></button>
+        <button type="button" class="icon-btn" data-action="open-settings" aria-label="Settings">⚙️</button>
+      </div>
+    </div>
+    <div class="role-bar" id="role-bar"></div>
+  </div>
+</header>
+
+<main class="main-wrap">
+  <section id="view-parent" class="view"></section>
+  <section id="view-kid" class="view hidden"></section>
+</main>
+
+<div id="sheet" class="modal-backdrop hidden"><div class="modal-box" id="sheet-box"></div></div>
+<div id="lightbox" class="lightbox hidden" data-action="close-lightbox"><img id="lightbox-img" alt=""></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =====================================================================
+     OPTIONAL: paste your Firebase config here so every phone is connected
+     automatically. You can also leave this as null and paste the config
+     inside the app (⚙️ Settings). Kids' links carry the config for them.
+
+     var FIREBASE_CONFIG = {
+       apiKey: "AIza....",
+       authDomain: "your-project.firebaseapp.com",
+       databaseURL: "https://your-project-default-rtdb.europe-west1.firebasedatabase.app",
+       projectId: "your-project"
+     };
+     ===================================================================== */
+  var FIREBASE_CONFIG = null;
+
+  var FB_VER = "10.12.2";
+  var LS_STATE = "edusync_v4_state", LS_DEVICE = "edusync_v4_device", LS_CFG = "edusync_v4_cfg";
+  var CLOUD_KEYS = ["kids", "tasks", "notifications", "settings"];
+  var AVATARS = ["👦", "👧", "🧒", "🦁", "🦄", "🚀", "⚽", "🎨", "🌟", "🐼", "🐯", "🦋"];
+  var CATS = ["school", "tutoring", "homework", "home"];
+  var CAT_ICON = { school: "🏫", tutoring: "👨‍🏫", homework: "📚", home: "🏠" };
+  var SUBJECTS = [["Math","رياضيات"],["Arabic","عربي"],["English","إنجليزي"],["Science","علوم"],["Quran","قرآن"],["Islamic","تربية إسلامية"],["Reading","قراءة"],["Social","اجتماعيات"],["Computer","حاسوب"],["Sport","رياضة"],["Chores","أعمال المنزل"],["General","عام"]];
+  var DEFAULT_PRIZES = [
+    { en: "📺 TV 1 hour", ar: "📺 تلفزيون ساعة" },
+    { en: "📱 Mobile 30 min", ar: "📱 موبايل ٣٠ دقيقة" },
+    { en: "🎮 PlayStation 1 hour", ar: "🎮 بلايستيشن ساعة" },
+    { en: "⚽ Play with friends", ar: "⚽ اللعب مع الأصدقاء" },
+    { en: "🍦 Special treat", ar: "🍦 حلوى مميزة" },
+    { en: "🛍️ Small gift", ar: "🛍️ هدية صغيرة" }
+  ];
+  var RULES_TEXT = '{\n  "rules": {\n    "families": {\n      "$fam": {\n        ".read": "$fam.length >= 12",\n        ".write": "$fam.length >= 12"\n      }\n    }\n  }\n}';
+  var ICON = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#4f46e5'/><text x='32' y='45' font-size='36' text-anchor='middle'>🎓</text></svg>");
+
+  /* ============================ TRANSLATIONS ============================ */
+  var I18N = {
+    en: {
+      appTitle: "EduSync Family", appSub: "School • Tutoring • Homework • Prizes",
+      parentTab: "Parent", parentName: "Mom/Dad", kid: "Kid", child: "Child",
+      sync_local: "This phone only", sync_connecting: "Connecting…", sync_live: "Live", sync_offline: "Offline", sync_error: "Sync error",
+      parentTitle: "👨‍👩‍👧‍👦 Parent Control Center", parentSub: "Assign tasks, follow progress, approve & reward",
+      statActive: "To do", statWaiting: "Waiting approval", statPostponed: "Postponed", statApproved: "Approved",
+      assignBtn: "➕ Assign Task", messageBtn: "💬 Message", kidsBtn: "📷 Kids & Photos", sampleBtn: "✨ Sample tasks", enableAlerts: "🔔 Turn on alerts",
+      pinWarn: "🔒 Set a Parent PIN so the kids can't open Parent mode.", setPin: "Set PIN",
+      cloudOffTitle: "📡 Live sync is OFF",
+      cloudOffMsg: "Tasks stay on this phone only. Connect free Firebase in ⚙️ Settings so the kids get tasks & alerts on their own phones.",
+      openSettings: "Open Settings", noKids: "No kids added yet.", addKidsFirst: "Add your kids first",
+      f_all: "All", f_waiting: "Waiting approval", f_postponed: "Postponed", f_overdue: "Overdue", f_today: "Today", f_done: "Done", f_todo: "To do",
+      activePrizes: "🎁 Prizes being used now", endPrize: "✓ End", startedAgo: "Started {m} min ago",
+      emptyParent: "No tasks here. Tap “Assign Task” to start.", emptyKid: "Nothing here 🎉",
+      cat_school: "School", cat_tutoring: "Tutoring", cat_homework: "Homework", cat_home: "Home / Chores",
+      st_pending: "📌 To do", st_inprogress: "▶️ Working on it", st_submitted: "⏳ Waiting approval", st_approved: "⭐ Approved", st_returned: "🔄 Redo", st_postponed: "⏸ Postponed",
+      due_in: "Due in {t}", overdue: "Late by {t}", dur_d: "{d}d {h}h", dur_h: "{h}h {m}m", dur_m: "{m}m",
+      btn_remind: "Remind", btn_review: "Review", btn_start: "Start", btn_done: "Done", btn_postpone: "Postpone", btn_accept: "Accept date", btn_refuse: "Keep date",
+      postponeInfo: "Asks to move it to {date}", reasonLbl: "Reason", parentNoteLbl: "Mom/Dad",
+      stars_n: "{n} ⭐", prizeUnlocked: "UNLOCKED", prizeActive: "IN USE", prizeAfter: "after approval",
+      repeat_none: "No repeat", repeat_daily: "🔁 Daily", repeat_weekly: "🔁 Weekly",
+      viewPhotos: "View {n} photo(s)", viewAttach: "Attachment ({n})",
+      heroHi: "Hi, {name}!", heroSub: "Finish your tasks to earn stars & unlock prizes!", starsLbl: "Stars", progressLbl: "Progress",
+      msgParentBtn: "Message Mom/Dad", enableNotifBtn: "Turn on alerts",
+      myPrizes: "My prizes", noPrizes: "Finish tasks and get approval to unlock prizes!", claimBtn: "Use prize now", prizeInUse: "🎉 In use — enjoy!",
+      assignTitle: "Assign Task & Prize", editTask: "Edit Task",
+      childrenLabel: "Children (choose one or more)", childLabel: "Child", typeLabel: "Type",
+      titleLabel: "Task title *", titlePh: "e.g. Math pages 22–23", subjectLabel: "Subject", dueLabel: "Due date & time *",
+      repeatLabel: "Repeat", starsLabel: "Stars reward", notesLabel: "Instructions", notesPh: "Pages, chapter, tutor notes…",
+      attachLabel: "📎 Attach photo (worksheet, book page…)", addPhoto: "Add photo",
+      prizeLabel: "🎁 Prize after approval", prizeCustomPh: "Or type your own prize…", savePreset: "Save", starsOnly: "⭐ Stars only",
+      sendTask: "🚀 Assign & notify", saveTask: "✓ Save changes",
+      needTitle: "Please write a task title", needDue: "Please choose a due date", needKid: "Choose at least one child",
+      taskSent: "Task sent!", taskUpdated: "Task updated", presetSaved: "Prize saved", typePrizeFirst: "Type a prize first", max4: "Max 4 photos",
+      submitTitle: "✅ I finished!", submitNoteLbl: "Note for Mom/Dad (optional)", submitNotePh: "I finished and double-checked!",
+      submitPhotosLbl: "📸 Photos of your work (up to 4)", sendSubmit: "Send to Mom/Dad", submitted: "Sent! Waiting for approval 🎉",
+      postponeTitle: "⏸ Ask to postpone", newDateLbl: "New date you need", reasonPh: "Why do you need more time?",
+      r_sick: "🤒 Not feeling well", r_busy: "📚 Busy with tutoring", r_help: "🙋 I need help", r_time: "⏰ Need more time",
+      sendPostpone: "Send request", needReason: "Please write a reason", postponeSent: "Request sent to Mom/Dad",
+      reviewTitle: "Review submission", kidNoteNone: "(no note)", feedbackLbl: "Your note to your child", feedbackPh: "Great job! 🌟",
+      approveBtn: "⭐ Approve & unlock", returnBtn: "🔄 Send back", approvedToast: "Approved!", returnedToast: "Sent back", defaultReturn: "Please check it and do it again.",
+      remindSent: "Reminder sent", startedToast: "Good luck! Mom/Dad know you started 💪", dateAccepted: "New date accepted", dateKept: "Original date kept",
+      chat: "Chat", chatPh: "Write a message…", noComments: "No messages yet. Say hi 👋",
+      msgTitle: "💬 Send a message", msgTo: "To", msgPh: "Type your message…", send: "Send", msgSent: "Message sent",
+      q_dinner: "🍽️ Food is ready", q_study: "📚 Time to study", q_great: "🌟 Great job today!", q_call: "📞 Call me please",
+      q_help: "🙋 I need help", q_finished: "✅ I finished everything", q_more: "⏰ Can I have more time?", q_home: "🏠 I'm home",
+      kidsTitle: "Kids, Skills & Photos", kidsSub: "Edit, then tap “Save changes”.", nameLbl: "Name", gradeLbl: "Grade", skillsLbl: "Skills / focus",
+      uploadPhoto: "📷 Photo", removePhoto: "Remove photo", addKid: "➕ Add child", saveKids: "✓ Save changes", kidsSaved: "Kids saved!",
+      confirmRemoveKid: "Remove {name}? Their tasks will be deleted when you save.", photoReady: "Photo ready — tap “Save changes”", photoErr: "Couldn't read this photo",
+      settingsTitle: "⚙️ Settings", s_cloud: "☁️ Live sync (Firebase)", s_status: "Status", s_familyCode: "Family code",
+      s_pasteCfg: "Paste the firebaseConfig block (or the database URL) here", cfgInFile: "✓ Firebase config is set inside the file.",
+      connect: "Connect", disconnect: "Disconnect", join: "Join code", s_joinPh: "FAM-XXXXXXXXXX", connecting: "Connecting…",
+      cfgInvalid: "No databaseURL found in what you pasted.", codeInvalid: "Family code is too short", needCloudFirst: "Connect Firebase first",
+      rulesErr: "Permission denied — check the database Rules (see guide).",
+      s_pin: "🔒 Parent PIN", pinSet: "PIN is set ✓", pinPh: "4 digits", savePin: "Save PIN", removePin: "Remove", pinSaved: "PIN saved", pinRemoved: "PIN removed", pinInvalid: "PIN must be 4 digits",
+      s_notif: "🔔 Notifications", notifStatus_granted: "On ✅", notifStatus_denied: "Blocked in browser settings", notifStatus_default: "Off", notifStatus_unsupported: "Not available here",
+      testNotif: "Test", s_backup: "💾 Backup", exportBtn: "Export", importBtn: "Import", imported: "Backup imported", importBad: "Not a valid backup file", confirmImport: "Replace all data with this backup?",
+      s_cleanup: "🧹 Delete approved tasks older than 14 days", cleaned: "Removed {n} old tasks",
+      s_reset: "Reset this phone", confirmReset: "Reset this phone? (Cloud data is kept.)", s_unlockParent: "🔒 Open Parent mode",
+      guideTitle: "How to set up Firebase (5 min, free)",
+      g1: "Open console.firebase.google.com → Create project (turn Analytics off).",
+      g2: "Build → Realtime Database → Create database → location: Belgium (europe-west1) → Start in locked mode.",
+      g3: "Open the Rules tab, replace everything with the rules below, tap Publish.",
+      g4: "Project settings ⚙️ → Your apps → Web </> → Register app → copy the firebaseConfig block.",
+      g5: "Paste it in the box above → Connect. Then send each child their link from 🔗.",
+      notifOn: "Alerts are on", notifOnMsg: "You'll get alerts for new tasks and updates.", notifDenied: "Alerts are blocked", notifDeniedMsg: "Allow notifications for this site in your browser settings.",
+      notifIos: "On iPhone: Share → Add to Home Screen, open the app from the new icon, then turn on alerts.",
+      testTitle: "🔔 Test alert", testMsg: "Notifications are working!",
+      pinTitle: "🔒 Enter Parent PIN", pinUnlock: "Unlock", pinWrong: "Wrong PIN", backTo: "Back to {name}",
+      shareTitle: "📲 Family links", shareSub: "Send each child their own link. It opens their personal view on their phone.",
+      shareNoCloud: "⚠️ Live sync is off — links won't connect phones until Firebase is set up in ⚙️ Settings.",
+      shareFile: "⚠️ The app is opened from phone storage (file://). Upload it to a website (e.g. GitHub Pages) so links work on other phones.",
+      coParent: "Co-parent (Mom / Dad)", coParentSub: "Full parent control", kidPhone: "{name}'s phone",
+      copy: "Copy", share: "Share", copied: "Link copied", qrFail: "QR code needs internet",
+      waText: "📚 EduSync Family — {label}\nOpen your tasks here: {url}",
+      notifsTitle: "🔔 Notifications", clear: "Clear", noNotifs: "No notifications yet.", newNotifsSummary: "You have {n} new notification(s)",
+      cloudErr: "Sync problem", cloudLoadErr: "Couldn't load Firebase (check internet).",
+      storageFull: "Phone storage is full", storageFullMsg: "Too many photos saved on this phone. Turn on live sync or delete old tasks.",
+      waitingCloud: "Connecting to your family…", kidNotFound: "Profile not found. Ask Mom/Dad for a new link.", notConnected: "This phone isn't connected yet. Open the link Mom/Dad sent you.",
+      samplesAdded: "Sample tasks added", confirmDelete: "Delete this task?", deleted: "Task deleted", prizeEnded: "Prize time ended", prizeClaimed: "Enjoy your prize! 🎉",
+      justNow: "just now", minAgo: "{n}m ago", hrAgo: "{n}h ago", dayAgo: "{n}d ago",
+      n_newTask_t: "📚 New task", n_newTask_m: "{title}{extra}",
+      n_approved_t: "🌟 Approved! +{stars}⭐", n_approved_m: "{title}{extra}",
+      n_returned_t: "🔄 Please redo", n_returned_m: "{title}: {note}",
+      n_remind_t: "⏰ Reminder", n_remind_m: "Please finish: {title}",
+      n_postponeOk_t: "📅 New date accepted", n_postponeOk_m: "{title}",
+      n_postponeNo_t: "⏳ Please keep the original date", n_postponeNo_m: "{title}",
+      n_started_t: "▶️ {kid} started a task", n_started_m: "{title}",
+      n_done_t: "✅ {kid} finished a task", n_done_m: "{title} • 📸 {n}",
+      n_postponed_t: "⏸ {kid} asks to postpone", n_postponed_m: "{title}: {reason}",
+      n_claimed_t: "🎁 {kid} is using a prize", n_claimed_m: "{prize}",
+      n_msg_t: "💬 {from}", n_msg_m: "{text}",
+      n_comment_t: "💬 {from} • {title}", n_comment_m: "{text}"
+    },
+    ar: {
+      appTitle: "إيديو سينك العائلة", appSub: "المدرسة • الدروس • الواجبات • الجوائز",
+      parentTab: "ولي الأمر", parentName: "ماما/بابا", kid: "الابن", child: "الابن",
+      sync_local: "هذا الجهاز فقط", sync_connecting: "جارٍ الاتصال…", sync_live: "مباشر", sync_offline: "غير متصل", sync_error: "خطأ مزامنة",
+      parentTitle: "👨‍👩‍👧‍👦 لوحة تحكم الوالدين", parentSub: "أسند المهام وتابع الإنجاز واعتمد وكافئ",
+      statActive: "قيد التنفيذ", statWaiting: "بانتظار التأكيد", statPostponed: "مؤجلة", statApproved: "معتمدة",
+      assignBtn: "➕ إضافة مهمة", messageBtn: "💬 رسالة", kidsBtn: "📷 الأبناء والصور", sampleBtn: "✨ مهام تجريبية", enableAlerts: "🔔 تفعيل التنبيهات",
+      pinWarn: "🔒 عيّن رمز ولي الأمر حتى لا يدخل الأبناء إلى وضع الوالدين.", setPin: "تعيين الرمز",
+      cloudOffTitle: "📡 المزامنة المباشرة متوقفة",
+      cloudOffMsg: "المهام محفوظة على هذا الهاتف فقط. اربط Firebase المجاني من ⚙️ الإعدادات ليستلم الأبناء المهام والتنبيهات على هواتفهم.",
+      openSettings: "فتح الإعدادات", noKids: "لم تتم إضافة أبناء بعد.", addKidsFirst: "أضف الأبناء أولاً",
+      f_all: "الكل", f_waiting: "بانتظار التأكيد", f_postponed: "مؤجلة", f_overdue: "متأخرة", f_today: "اليوم", f_done: "منجزة", f_todo: "المطلوب",
+      activePrizes: "🎁 جوائز مفعّلة الآن", endPrize: "✓ إنهاء", startedAgo: "بدأت منذ {m} دقيقة",
+      emptyParent: "لا توجد مهام. اضغط «إضافة مهمة» للبدء.", emptyKid: "لا يوجد شيء هنا 🎉",
+      cat_school: "المدرسة", cat_tutoring: "دروس خصوصية", cat_homework: "واجبات", cat_home: "المنزل",
+      st_pending: "📌 مطلوبة", st_inprogress: "▶️ جارٍ العمل", st_submitted: "⏳ بانتظار التأكيد", st_approved: "⭐ معتمدة", st_returned: "🔄 إعادة", st_postponed: "⏸ مؤجلة",
+      due_in: "متبقٍ {t}", overdue: "متأخرة {t}", dur_d: "{d}ي {h}س", dur_h: "{h}س {m}د", dur_m: "{m}د",
+      btn_remind: "تذكير", btn_review: "مراجعة", btn_start: "ابدأ", btn_done: "تم", btn_postpone: "تأجيل", btn_accept: "قبول الموعد", btn_refuse: "إبقاء الموعد",
+      postponeInfo: "يطلب التأجيل إلى {date}", reasonLbl: "السبب", parentNoteLbl: "ماما/بابا",
+      stars_n: "{n} ⭐", prizeUnlocked: "مفتوحة", prizeActive: "قيد الاستخدام", prizeAfter: "بعد التأكيد",
+      repeat_none: "بدون تكرار", repeat_daily: "🔁 يومياً", repeat_weekly: "🔁 أسبوعياً",
+      viewPhotos: "عرض {n} صورة", viewAttach: "مرفق ({n})",
+      heroHi: "أهلاً يا {name}!", heroSub: "أنجز مهامك لتجمع النجوم وتفتح الجوائز!", starsLbl: "النجوم", progressLbl: "الإنجاز",
+      msgParentBtn: "راسل ماما/بابا", enableNotifBtn: "تفعيل التنبيهات",
+      myPrizes: "جوائزي", noPrizes: "أنجز مهامك واحصل على التأكيد لفتح الجوائز!", claimBtn: "استخدم الجائزة الآن", prizeInUse: "🎉 قيد الاستخدام — استمتع!",
+      assignTitle: "إضافة مهمة وجائزة", editTask: "تعديل المهمة",
+      childrenLabel: "الأبناء (اختر واحداً أو أكثر)", childLabel: "الابن", typeLabel: "النوع",
+      titleLabel: "عنوان المهمة *", titlePh: "مثال: رياضيات صفحة ٢٢–٢٣", subjectLabel: "المادة", dueLabel: "موعد التسليم *",
+      repeatLabel: "التكرار", starsLabel: "عدد النجوم", notesLabel: "التعليمات", notesPh: "الصفحات، الفصل، ملاحظات المدرس…",
+      attachLabel: "📎 أرفق صورة (ورقة عمل، صفحة كتاب…)", addPhoto: "أضف صورة",
+      prizeLabel: "🎁 الجائزة بعد التأكيد", prizeCustomPh: "أو اكتب جائزة خاصة…", savePreset: "حفظ", starsOnly: "⭐ نجوم فقط",
+      sendTask: "🚀 إرسال وتنبيه", saveTask: "✓ حفظ التعديلات",
+      needTitle: "اكتب عنوان المهمة", needDue: "اختر موعد التسليم", needKid: "اختر ابناً واحداً على الأقل",
+      taskSent: "تم إرسال المهمة!", taskUpdated: "تم تحديث المهمة", presetSaved: "تم حفظ الجائزة", typePrizeFirst: "اكتب الجائزة أولاً", max4: "الحد الأقصى ٤ صور",
+      submitTitle: "✅ أنهيت المهمة!", submitNoteLbl: "ملاحظة لماما/بابا (اختياري)", submitNotePh: "أنهيت كل شيء وراجعته!",
+      submitPhotosLbl: "📸 صور عملك (حتى ٤)", sendSubmit: "إرسال لماما/بابا", submitted: "تم الإرسال! بانتظار التأكيد 🎉",
+      postponeTitle: "⏸ طلب تأجيل", newDateLbl: "الموعد الجديد المطلوب", reasonPh: "لماذا تحتاج وقتاً إضافياً؟",
+      r_sick: "🤒 لست بخير", r_busy: "📚 مشغول بالدروس", r_help: "🙋 أحتاج مساعدة", r_time: "⏰ أحتاج وقتاً أكثر",
+      sendPostpone: "إرسال الطلب", needReason: "اكتب السبب", postponeSent: "تم إرسال الطلب لماما/بابا",
+      reviewTitle: "مراجعة التسليم", kidNoteNone: "(بدون ملاحظة)", feedbackLbl: "ملاحظتك لابنك", feedbackPh: "أحسنت! 🌟",
+      approveBtn: "⭐ تأكيد وفتح الجائزة", returnBtn: "🔄 إعادة للتصحيح", approvedToast: "تم التأكيد!", returnedToast: "تمت الإعادة", defaultReturn: "راجعها وأعد حلها من فضلك.",
+      remindSent: "تم إرسال التذكير", startedToast: "بالتوفيق! ماما/بابا يعرفون أنك بدأت 💪", dateAccepted: "تم قبول الموعد الجديد", dateKept: "تم الإبقاء على الموعد",
+      chat: "محادثة", chatPh: "اكتب رسالة…", noComments: "لا توجد رسائل بعد. قل مرحباً 👋",
+      msgTitle: "💬 إرسال رسالة", msgTo: "إلى", msgPh: "اكتب رسالتك…", send: "إرسال", msgSent: "تم إرسال الرسالة",
+      q_dinner: "🍽️ الأكل جاهز", q_study: "📚 وقت المذاكرة", q_great: "🌟 أحسنت اليوم!", q_call: "📞 اتصل بي من فضلك",
+      q_help: "🙋 أحتاج مساعدة", q_finished: "✅ أنهيت كل شيء", q_more: "⏰ ممكن وقت إضافي؟", q_home: "🏠 وصلت البيت",
+      kidsTitle: "الأبناء والمهارات والصور", kidsSub: "عدّل ثم اضغط «حفظ التغييرات».", nameLbl: "الاسم", gradeLbl: "الصف", skillsLbl: "المهارات / التركيز",
+      uploadPhoto: "📷 صورة", removePhoto: "حذف الصورة", addKid: "➕ إضافة ابن", saveKids: "✓ حفظ التغييرات", kidsSaved: "تم حفظ الأبناء!",
+      confirmRemoveKid: "حذف {name}؟ ستُحذف مهامه عند الحفظ.", photoReady: "الصورة جاهزة — اضغط «حفظ التغييرات»", photoErr: "تعذّر قراءة الصورة",
+      settingsTitle: "⚙️ الإعدادات", s_cloud: "☁️ المزامنة المباشرة (Firebase)", s_status: "الحالة", s_familyCode: "رمز العائلة",
+      s_pasteCfg: "الصق كود firebaseConfig (أو رابط قاعدة البيانات) هنا", cfgInFile: "✓ إعدادات Firebase موجودة داخل الملف.",
+      connect: "ربط", disconnect: "فصل", join: "انضمام", s_joinPh: "FAM-XXXXXXXXXX", connecting: "جارٍ الاتصال…",
+      cfgInvalid: "لم يتم العثور على databaseURL فيما لصقته.", codeInvalid: "رمز العائلة قصير جداً", needCloudFirst: "اربط Firebase أولاً",
+      rulesErr: "تم رفض الإذن — راجع قواعد قاعدة البيانات (انظر الشرح).",
+      s_pin: "🔒 رمز ولي الأمر", pinSet: "الرمز مفعّل ✓", pinPh: "٤ أرقام", savePin: "حفظ الرمز", removePin: "إزالة", pinSaved: "تم حفظ الرمز", pinRemoved: "تمت إزالة الرمز", pinInvalid: "الرمز ٤ أرقام",
+      s_notif: "🔔 التنبيهات", notifStatus_granted: "مفعّلة ✅", notifStatus_denied: "محظورة من إعدادات المتصفح", notifStatus_default: "غير مفعّلة", notifStatus_unsupported: "غير متاحة هنا",
+      testNotif: "تجربة", s_backup: "💾 نسخة احتياطية", exportBtn: "تصدير", importBtn: "استيراد", imported: "تم الاستيراد", importBad: "الملف غير صالح", confirmImport: "استبدال كل البيانات بهذه النسخة؟",
+      s_cleanup: "🧹 حذف المهام المعتمدة الأقدم من ١٤ يوماً", cleaned: "تم حذف {n} مهمة قديمة",
+      s_reset: "إعادة ضبط هذا الهاتف", confirmReset: "إعادة ضبط هذا الهاتف؟ (بيانات السحابة تبقى)", s_unlockParent: "🔒 فتح وضع الوالدين",
+      guideTitle: "طريقة إعداد Firebase (٥ دقائق، مجاناً)",
+      g1: "افتح console.firebase.google.com ← إنشاء مشروع (أوقف Analytics).",
+      g2: "Build ← Realtime Database ← Create database ← الموقع: Belgium (europe-west1) ← Start in locked mode.",
+      g3: "افتح تبويب Rules، استبدل كل شيء بالقواعد بالأسفل، ثم Publish.",
+      g4: "إعدادات المشروع ⚙️ ← Your apps ← Web </> ← سجّل التطبيق ← انسخ كود firebaseConfig.",
+      g5: "الصقه في الخانة بالأعلى ← ربط. ثم أرسل لكل ابن رابطه من زر 🔗.",
+      notifOn: "التنبيهات مفعّلة", notifOnMsg: "ستصلك تنبيهات بالمهام والتحديثات.", notifDenied: "التنبيهات محظورة", notifDeniedMsg: "اسمح بالإشعارات لهذا الموقع من إعدادات المتصفح.",
+      notifIos: "على الآيفون: مشاركة ← إضافة إلى الشاشة الرئيسية، افتح التطبيق من الأيقونة ثم فعّل التنبيهات.",
+      testTitle: "🔔 تنبيه تجريبي", testMsg: "التنبيهات تعمل!",
+      pinTitle: "🔒 أدخل رمز ولي الأمر", pinUnlock: "فتح", pinWrong: "رمز خاطئ", backTo: "العودة إلى {name}",
+      shareTitle: "📲 روابط العائلة", shareSub: "أرسل لكل ابن رابطه الخاص. يفتح صفحته الشخصية على هاتفه.",
+      shareNoCloud: "⚠️ المزامنة متوقفة — الروابط لن تربط الهواتف حتى تُعدّ Firebase من ⚙️ الإعدادات.",
+      shareFile: "⚠️ التطبيق مفتوح من ذاكرة الهاتف (file://). ارفعه على موقع (مثل GitHub Pages) لتعمل الروابط على الهواتف الأخرى.",
+      coParent: "الوالد الآخر (ماما / بابا)", coParentSub: "تحكم كامل", kidPhone: "هاتف {name}",
+      copy: "نسخ", share: "مشاركة", copied: "تم نسخ الرابط", qrFail: "رمز QR يحتاج إنترنت",
+      waText: "📚 إيديو سينك العائلة — {label}\nافتح مهامك من هنا: {url}",
+      notifsTitle: "🔔 التنبيهات", clear: "مسح", noNotifs: "لا توجد تنبيهات بعد.", newNotifsSummary: "لديك {n} تنبيه جديد",
+      cloudErr: "مشكلة في المزامنة", cloudLoadErr: "تعذّر تحميل Firebase (تحقق من الإنترنت).",
+      storageFull: "ذاكرة الهاتف ممتلئة", storageFullMsg: "صور كثيرة محفوظة على الهاتف. فعّل المزامنة أو احذف المهام القديمة.",
+      waitingCloud: "جارٍ الاتصال بالعائلة…", kidNotFound: "لم يتم العثور على الحساب. اطلب رابطاً جديداً من ماما/بابا.", notConnected: "هذا الهاتف غير مربوط. افتح الرابط الذي أرسلته ماما/بابا.",
+      samplesAdded: "تمت إضافة مهام تجريبية", confirmDelete: "حذف هذه المهمة؟", deleted: "تم حذف المهمة", prizeEnded: "انتهى وقت الجائزة", prizeClaimed: "استمتع بجائزتك! 🎉",
+      justNow: "الآن", minAgo: "منذ {n} د", hrAgo: "منذ {n} س", dayAgo: "منذ {n} يوم",
+      n_newTask_t: "📚 مهمة جديدة", n_approved_t: "🌟 تم التأكيد! +{stars}⭐", n_returned_t: "🔄 أعد المهمة من فضلك",
+      n_remind_t: "⏰ تذكير", n_remind_m: "أكمل من فضلك: {title}", n_postponeOk_t: "📅 تم قبول الموعد الجديد", n_postponeNo_t: "⏳ التزم بالموعد الأصلي",
+      n_started_t: "▶️ {kid} بدأ مهمة", n_done_t: "✅ {kid} أنهى مهمة", n_postponed_t: "⏸ {kid} يطلب التأجيل",
+      n_claimed_t: "🎁 {kid} يستخدم جائزة", n_msg_t: "💬 {from}", n_comment_t: "💬 {from} • {title}"
+    }
+  };
+
+  /* ============================== HELPERS ============================== */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    if (s === null || s === undefined) return "";
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function tr(k) {
+    var d = I18N[device.lang] || I18N.en;
+    return d[k] != null ? d[k] : (I18N.en[k] != null ? I18N.en[k] : k);
+  }
+  function fmt(s, p) {
+    return String(s).replace(/\{(\w+)\}/g, function (m, k) {
+      var v = p ? p[k] : "";
+      if (v === "@parent") return tr("parentName");
+      return v == null ? "" : v;
+    });
+  }
+  function uid(p) { return (p || "id") + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function clean(o) { return JSON.parse(JSON.stringify(o)); }
+  function isImg(s) { return typeof s === "string" && /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(s); }
+  function normArr(x) {
+    if (Array.isArray(x)) return x.filter(function (v) { return v != null && v !== ""; });
+    if (x && typeof x === "object") return Object.keys(x).map(function (k) { return x[k]; }).filter(function (v) { return v != null; });
+    return [];
+  }
+  function genCode() {
+    var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s = "", arr = new Uint32Array(10);
+    try { crypto.getRandomValues(arr); } catch (e) { for (var j = 0; j < 10; j++) arr[j] = Math.floor(Math.random() * 1e9); }
+    for (var i = 0; i < 10; i++) s += chars[arr[i] % chars.length];
+    return "FAM-" + s;
+  }
+  function hashPin(p) {
+    var s = "edusync:" + state.familyCode + ":" + p, h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+    return "h" + h.toString(36);
+  }
+  function toLocalInput(ms) {
+    var d = new Date(ms);
+    return new Date(ms - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  }
+  function fromLocalInput(str) { var v = new Date(str).getTime(); return isNaN(v) ? 0 : v; }
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement("script");
+      s.src = src; s.onload = res; s.onerror = rej;
+      document.head.appendChild(s);
+    });
+  }
+
+  /* =============================== STATE =============================== */
+  function defaultSettings() {
+    return { pinHash: "", prizes: DEFAULT_PRIZES.map(function (p) { return { en: p.en, ar: p.ar }; }) };
+  }
+  function defaultState() {
+    return {
+      familyCode: genCode(),
+      kids: [
+        { id: "kid_1", name: "Zaid", grade: "Grade 6", skills: "Math, Coding, Football", avatar: "👦", photo: "" },
+        { id: "kid_2", name: "Sara", grade: "Grade 4", skills: "English, Reading, Art", avatar: "👧", photo: "" },
+        { id: "kid_3", name: "Omar", grade: "Grade 2", skills: "Arabic, Quran, Science", avatar: "🦁", photo: "" }
+      ],
+      tasks: {}, notifications: {}, settings: defaultSettings()
+    };
+  }
+  function blankState(code) { return { familyCode: code, kids: [], tasks: {}, notifications: {}, settings: defaultSettings() }; }
+  function normTask(t) {
+    var strs = function (a) { return normArr(a).filter(function (x) { return typeof x === "string"; }); };
+    t.photos = strs(t.photos);
+    t.parentPhotos = strs(t.parentPhotos);
+    t.comments = (t.comments && typeof t.comments === "object") ? t.comments : {};
+    t.stars = +t.stars || 1;
+    t.repeat = t.repeat || "none";
+    t.status = t.status || "pending";
+    t.category = CATS.indexOf(t.category) >= 0 ? t.category : "homework";
+    t.prizeStatus = t.prizeStatus || (t.prize ? "locked" : "none");
+    if (typeof t.due !== "number") t.due = new Date(t.due).getTime() || Date.now();
+    return t;
+  }
+  function normState(s) {
+    s.kids = normArr(s.kids).filter(function (k) { return k && k.id; });
+    s.tasks = (s.tasks && typeof s.tasks === "object" && !Array.isArray(s.tasks)) ? s.tasks : {};
+    Object.keys(s.tasks).forEach(function (k) { if (!s.tasks[k] || !s.tasks[k].id) delete s.tasks[k]; else normTask(s.tasks[k]); });
+    s.notifications = (s.notifications && typeof s.notifications === "object" && !Array.isArray(s.notifications)) ? s.notifications : {};
+    s.settings = Object.assign(defaultSettings(), s.settings || {});
+    s.settings.prizes = normArr(s.settings.prizes);
+    return s;
+  }
+  function migrateV3() {
+    try {
+      var o = JSON.parse(localStorage.getItem("edusync_family_v3") || "null");
+      if (!o || !Array.isArray(o.kids) || !o.kids.length) return null;
+      var st = defaultState();
+      st.kids = o.kids.map(function (k) { return { id: k.id, name: k.name, grade: k.grade || "", skills: k.skills || "", avatar: k.avatar || "👦", photo: isImg(k.photo) ? k.photo : "" }; });
+      (o.tasks || []).forEach(function (t) {
+        var nt = newTask({ kidId: t.kidId, category: t.category, title: t.title, subject: t.subject, due: new Date(t.dueDate).getTime() || Date.now(), description: t.description, prize: t.prize });
+        nt.status = t.status || "pending"; nt.kidNote = t.kidNote || ""; nt.parentFeedback = t.parentFeedback || "";
+        nt.prizeStatus = t.prizeStatus || nt.prizeStatus;
+        st.tasks[nt.id] = nt;
+      });
+      if (Array.isArray(o.prizePresets)) st.settings.prizes = o.prizePresets.filter(function (p) { return p.id !== "p_none"; }).map(function (p) { return { en: p.en, ar: p.ar }; });
+      return st;
+    } catch (e) { return null; }
+  }
+  function loadState() {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(LS_STATE) || "null"); } catch (e) {}
+    if (!s || !s.familyCode) s = migrateV3() || defaultState();
+    return normState(s);
+  }
+  function loadDevice() {
+    var d = { role: "parent", lockedKid: null, lang: "en", readAt: {} };
+    try {
+      var o = JSON.parse(localStorage.getItem(LS_DEVICE) || "null");
+      if (o) d = Object.assign(d, o);
+      else { var old = JSON.parse(localStorage.getItem("edusync_family_v3") || "null"); if (old && old.lang) d.lang = old.lang; }
+    } catch (e) {}
+    d.readAt = d.readAt || {};
+    return d;
+  }
+  function saveDevice() { try { localStorage.setItem(LS_DEVICE, JSON.stringify(device)); } catch (e) {} }
+  function saveLocal() {
+    try { localStorage.setItem(LS_STATE, JSON.stringify(state)); }
+    catch (e) {
+      try {
+        var lite = clean(state);
+        Object.keys(lite.tasks).forEach(function (k) { var t = lite.tasks[k]; t.photos = t.photos.filter(function (x) { return !isImg(x); }); t.parentPhotos = t.parentPhotos.filter(function (x) { return !isImg(x); }); });
+        localStorage.setItem(LS_STATE, JSON.stringify(lite));
+        if (!cloud.on) toast(tr("storageFull"), tr("storageFullMsg"), "warn");
+      } catch (e2) {}
+    }
+  }
+
+  var device = loadDevice();
+  var state = loadState();
+  var sessionParent = false;
+  var seen = new Set();
+  var cloud = { on: false, ref: null, db: null, status: "local", loaded: {} };
+  var ui = { pf: "all", kf: "todo", sheet: null, assign: null, submit: null, kidsDraft: [], msg: null, reviewId: null, gallery: null, pinOk: null };
+  var photoCache = {}, photoLoading = {}, photoFail = {};
+  var swReg = null, audioCtx = null, renderTimer = null;
+
+  function applyUrl() {
+    try {
+      var q = new URLSearchParams(location.search);
+      var f = (q.get("f") || q.get("family") || "").trim().toUpperCase();
+      var k = (q.get("k") || q.get("role") || "").trim();
+      var c = q.get("c");
+      if (c) {
+        try {
+          var cfg = JSON.parse(decodeURIComponent(escape(atob(c))));
+          if (cfg && cfg.databaseURL) localStorage.setItem(LS_CFG, JSON.stringify(cfg));
+        } catch (e) {}
+      }
+      if (f && f.length >= 12 && f !== state.familyCode) { state = blankState(f); saveLocal(); }
+      if (k) { device.role = k; device.lockedKid = k === "parent" ? null : k; saveDevice(); }
+    } catch (e) {}
+  }
+
+  /* ============================ ROLE HELPERS ============================ */
+  function currentRole() { return sessionParent ? "parent" : device.role; }
+  function isParent() { return currentRole() === "parent"; }
+  function findKid(id) { for (var i = 0; i < state.kids.length; i++) if (state.kids[i].id === id) return state.kids[i]; return null; }
+  function kidName(id) { var k = findKid(id); return k ? k.name : tr("kid"); }
+  function taskArr() { return Object.keys(state.tasks).map(function (k) { return state.tasks[k]; }); }
+  var RANK = { submitted: 0, postponed: 1, returned: 2, inprogress: 3, pending: 4, approved: 5 };
+  function sortTasks(a) {
+    return a.sort(function (x, y) {
+      var r = (RANK[x.status] != null ? RANK[x.status] : 9) - (RANK[y.status] != null ? RANK[y.status] : 9);
+      if (r) return r;
+      if (x.status === "approved") return (y.approvedAt || 0) - (x.approvedAt || 0);
+      return x.due - y.due;
+    });
+  }
+  function isActive(t) { return ["pending", "inprogress", "returned", "postponed"].indexOf(t.status) >= 0; }
+  function isOverdue(t) { return isActive(t) && t.due < Date.now(); }
+  function isToday(t) { return new Date(t.due).toDateString() === new Date().toDateString(); }
+  function kidStars(id) { return taskArr().filter(function (t) { return t.kidId === id && t.status === "approved"; }).reduce(function (s, t) { return s + (+t.stars || 1); }, 0); }
+  function prizeLabel(p) { if (!p) return ""; return device.lang === "ar" ? (p.ar || p.en) : (p.en || p.ar); }
+  function subjLabel(s) { for (var i = 0; i < SUBJECTS.length; i++) if (SUBJECTS[i][0] === s) return device.lang === "ar" ? SUBJECTS[i][1] : SUBJECTS[i][0]; return s || ""; }
+
+  /* ============================ CLOUD SYNC ============================ */
+  function getCfg() {
+    if (FIREBASE_CONFIG && FIREBASE_CONFIG.databaseURL) return FIREBASE_CONFIG;
+    try { var c = JSON.parse(localStorage.getItem(LS_CFG) || "null"); if (c && c.databaseURL) return c; } catch (e) {}
+    return null;
+  }
+  function parseCfgText(txt) {
+    txt = (txt || "").trim();
+    if (!txt) return null;
+    if (/^https:\/\/\S+(firebaseio\.com|firebasedatabase\.app)\/?$/.test(txt)) return { databaseURL: txt.replace(/\/$/, "") };
+    var o = {};
+    try { var j = JSON.parse(txt); if (j && typeof j === "object") o = j; } catch (e) {
+      var re = /["']?(\w+)["']?\s*:\s*["']([^"']+)["']/g, m;
+      while ((m = re.exec(txt))) o[m[1]] = m[2];
+    }
+    return o.databaseURL ? { apiKey: o.apiKey, authDomain: o.authDomain, databaseURL: o.databaseURL, projectId: o.projectId, appId: o.appId } : null;
+  }
+  function rref(path) { return cloud.on && cloud.ref ? cloud.ref.child(path) : null; }
+  function cloudErr(e) { onCloudError(e); }
+  function onCloudError(e) {
+    setSync("error");
+    var m = (e && e.message) || "";
+    if (/permission/i.test(m)) m = tr("rulesErr");
+    toast(tr("cloudErr"), m, "danger");
+  }
+  function setSync(s) { cloud.status = s; renderSyncPill(); }
+  function ensureFirebase() {
+    if (window.firebase && window.firebase.database) return Promise.resolve();
+    var base = "https://www.gstatic.com/firebasejs/" + FB_VER + "/";
+    return loadScript(base + "firebase-app-compat.js").then(function () { return loadScript(base + "firebase-database-compat.js"); });
+  }
+  function startCloud() {
+    var cfg = getCfg();
+    if (!cfg) { setSync("local"); return; }
+    setSync("connecting");
+    ensureFirebase().then(function () {
+      var app = firebase.apps.length ? firebase.app() : firebase.initializeApp(clean(cfg));
+      cloud.db = firebase.database(app);
+      cloud.ref = cloud.db.ref("families/" + state.familyCode);
+      cloud.on = true; cloud.loaded = {};
+      cloud.db.ref(".info/connected").on("value", function (s) {
+        if (s.val()) setSync("live"); else if (cloud.status === "live") setSync("offline");
+      });
+      return cloud.ref.child("meta").once("value").then(function (s) {
+        if (!s.exists() && !device.lockedKid) return uploadAll();
+      });
+    }).then(function () {
+      if (!cloud.on) return;
+      CLOUD_KEYS.forEach(function (k) {
+        cloud.ref.child(k).on("value", function (s) { onPart(k, s.val()); }, onCloudError);
+      });
+    }).catch(function (e) {
+      if (!window.firebase) { setSync("error"); toast(tr("cloudErr"), tr("cloudLoadErr"), "danger"); }
+      else onCloudError(e);
+    });
+  }
+  function stopCloud() {
+    if (cloud.ref) CLOUD_KEYS.forEach(function (k) { cloud.ref.child(k).off(); });
+    if (cloud.db) cloud.db.ref(".info/connected").off();
+    cloud.on = false; cloud.ref = null; cloud.loaded = {};
+  }
+  function uploadAll() {
+    taskArr().forEach(function (t) { t.photos = storePhotos(t.photos); t.parentPhotos = storePhotos(t.parentPhotos); });
+    saveLocal();
+    return cloud.ref.update(clean({
+      kids: state.kids, tasks: state.tasks, notifications: state.notifications,
+      settings: state.settings, meta: { createdAt: Date.now() }
+    }));
+  }
+  function onPart(key, val) {
+    if (key === "kids") state.kids = normArr(val).filter(function (k) { return k && k.id; });
+    else if (key === "tasks") {
+      state.tasks = (val && typeof val === "object") ? val : {};
+      Object.keys(state.tasks).forEach(function (k) { if (!state.tasks[k] || !state.tasks[k].id) delete state.tasks[k]; else normTask(state.tasks[k]); });
+    } else if (key === "settings") {
+      state.settings = Object.assign(defaultSettings(), val || {});
+      state.settings.prizes = normArr(state.settings.prizes);
+    } else if (key === "notifications") {
+      state.notifications = (val && typeof val === "object") ? val : {};
+      var first = !cloud.loaded.notifications, me = currentRole();
+      Object.keys(state.notifications).forEach(function (id) {
+        var n = state.notifications[id];
+        if (!n || !n.key || seen.has(id)) return;
+        seen.add(id);
+        if (!first && n.target === me && n.from !== me) alertUser(n);
+      });
+      if (first) { var u = unreadCount(); if (u > 0) toast(fmt(tr("newNotifsSummary"), { n: u }), "", "info", true); }
+    }
+    cloud.loaded[key] = true;
+    saveLocal();
+    scheduleRender();
+    if (ui.sheet && ui.sheet.type === "chat") renderChatList();
+  }
+
+  /* ----- photos: stored in their own cloud node, loaded only when opened ----- */
+  function storePhotos(arr) {
+    return (arr || []).map(function (x) {
+      if (cloud.on && isImg(x)) {
+        var id = uid("p");
+        photoCache[id] = x;
+        var r = rref("photos/" + id);
+        if (r) r.set(x).catch(cloudErr);
+        return id;
+      }
+      return x;
+    });
+  }
+  function deletePhotos(refs) {
+    (refs || []).forEach(function (r) {
+      if (isImg(r)) return;
+      delete photoCache[r];
+      var x = rref("photos/" + r);
+      if (x) x.remove().catch(function () {});
+    });
+  }
+  function photoSrc(ref, onLoad) {
+    if (isImg(ref)) return ref;
+    if (photoCache[ref]) return photoCache[ref];
+    if (photoFail[ref] || !cloud.on || !/^[\w-]+$/.test(ref)) return null;
+    if (!photoLoading[ref]) {
+      photoLoading[ref] = cloud.ref.child("photos/" + ref).once("value").then(function (s) {
+        var v = s.val();
+        if (isImg(v)) photoCache[ref] = v; else photoFail[ref] = true;
+      }).catch(function () { photoFail[ref] = true; });
+    }
+    if (onLoad) photoLoading[ref].then(onLoad);
+    return "";
+  }
+
+  /* ========================= TASK DATA OPERATIONS ========================= */
+  function newTask(f) {
+    var now = Date.now();
+    return normTask({
+      id: uid("t"), kidId: f.kidId, category: f.category || "homework", title: f.title || "", subject: f.subject || "General",
+      due: f.due || now + 864e5, description: f.description || "", prize: f.prize || "", prizeStatus: f.prize ? "locked" : "none",
+      stars: f.stars || 1, repeat: f.repeat || "none", status: "pending", parentPhotos: f.parentPhotos || [], photos: [],
+      kidNote: "", parentFeedback: "", postpone: null, comments: {}, createdAt: now, updatedAt: now
+    });
+  }
+  function putTask(t) {
+    state.tasks[t.id] = t;
+    saveLocal();
+    var r = rref("tasks/" + t.id);
+    if (r) r.set(clean(t)).catch(cloudErr);
+    scheduleRender();
+  }
+  function patchTask(id, f) {
+    var t = state.tasks[id];
+    if (!t) return;
+    f.updatedAt = Date.now();
+    Object.assign(t, f);
+    saveLocal();
+    var r = rref("tasks/" + id);
+    if (r) r.update(clean(f)).catch(cloudErr);
+    scheduleRender();
+  }
+  function removeTask(id) {
+    var t = state.tasks[id];
+    if (!t) return;
+    deletePhotos(t.photos.concat(t.parentPhotos));
+    delete state.tasks[id];
+    saveLocal();
+    var r = rref("tasks/" + id);
+    if (r) r.remove().catch(cloudErr);
+    scheduleRender();
+  }
+  function saveSettings() {
+    saveLocal();
+    var r = rref("settings");
+    if (r) r.set(clean(state.settings)).catch(cloudErr);
+  }
+
+  /* ============================ NOTIFICATIONS ============================ */
+  function notify(target, key, params, taskId) {
+    var n = { id: uid("n"), target: target, key: key, params: params || {}, taskId: taskId || "", at: Date.now(), from: currentRole() };
+    state.notifications[n.id] = n;
+    seen.add(n.id);
+    var r = rref("notifications/" + n.id);
+    if (r) r.set(clean(n)).catch(cloudErr);
+    var all = Object.keys(state.notifications).map(function (k) { return state.notifications[k]; }).sort(function (a, b) { return b.at - a.at; });
+    all.slice(80).forEach(function (old) {
+      delete state.notifications[old.id];
+      var x = rref("notifications/" + old.id);
+      if (x) x.remove().catch(function () {});
+    });
+    saveLocal();
+    scheduleRender();
+  }
+  function nTitle(n) { return fmt(tr("n_" + n.key + "_t"), n.params || {}); }
+  function nMsg(n) { return fmt(tr("n_" + n.key + "_m"), n.params || {}); }
+  function myNotifs() {
+    var r = currentRole();
+    return Object.keys(state.notifications).map(function (k) { return state.notifications[k]; })
+      .filter(function (n) { return n && n.key && n.target === r; })
+      .sort(function (a, b) { return b.at - a.at; });
+  }
+  function unreadCount() {
+    var ra = device.readAt[currentRole()] || 0;
+    return myNotifs().filter(function (n) { return n.at > ra; }).length;
+  }
+  function notifPerm() { return ("Notification" in window) ? Notification.permission : "unsupported"; }
+  function registerSW() {
+    if (!("serviceWorker" in navigator) || location.protocol !== "https:") return;
+    navigator.serviceWorker.register("sw.js").then(function (r) { swReg = r; }).catch(function () {});
+  }
+  function systemNotify(title, body, tag, force) {
+    if (notifPerm() !== "granted") return;
+    if (!force && document.visibilityState === "visible") return;
+    var opt = { body: body, tag: tag || "edusync", renotify: true, icon: ICON, badge: ICON, vibrate: [200, 100, 200] };
+    if (swReg && swReg.showNotification) { swReg.showNotification(title, opt).catch(function () {}); return; }
+    try { new Notification(title, opt); } catch (e) {}
+  }
+  function alertUser(n) {
+    var title = nTitle(n), msg = nMsg(n);
+    toast(title, msg, "info", true);
+    try { if (navigator.vibrate) navigator.vibrate([150, 80, 150]); } catch (e) {}
+    systemNotify(title, msg, n.id);
+    if (n.key === "approved") celebrate();
+  }
+  function enableNotifs() {
+    if (!("Notification" in window)) { toast(tr("notifStatus_unsupported"), tr("notifIos"), "warn"); return; }
+    var done = function (p) {
+      if (p === "granted") { toast(tr("notifOn"), tr("notifOnMsg"), "success"); registerSW(); }
+      else toast(tr("notifDenied"), tr("notifDeniedMsg"), "warn");
+      renderAll();
+      if (ui.sheet && ui.sheet.type === "settings") openSettings();
+    };
+    try { var pr = Notification.requestPermission(done); if (pr && pr.then) pr.then(done); } catch (e) { done(notifPerm()); }
+  }
+  function beep() {
+    try {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return;
+      audioCtx = audioCtx || new C();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain(), t0 = audioCtx.currentTime;
+      o.type = "sine";
+      o.frequency.setValueAtTime(880, t0);
+      o.frequency.setValueAtTime(660, t0 + 0.12);
+      g.gain.setValueAtTime(0.15, t0);
+      g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.35);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(t0 + 0.36);
+    } catch (e) {}
+  }
+  function toast(title, msg, type, sound) {
+    if (sound) beep();
+    var st = $("toasts");
+    var el = document.createElement("div");
+    el.className = "toast t-" + (type || "info");
+    el.innerHTML = '<div style="flex:1;min-width:0"><div class="toast-title">' + esc(title) + "</div>" + (msg ? '<div class="toast-msg">' + esc(msg) + "</div>" : "") + '</div><button type="button" class="toast-x">✕</button>';
+    el.querySelector(".toast-x").onclick = function () { el.remove(); };
+    st.appendChild(el);
+    while (st.children.length > 4) st.removeChild(st.firstChild);
+    setTimeout(function () { if (el.parentNode) el.remove(); }, sound ? 7000 : 3500);
+  }
+  function celebrate() {
+    var em = ["🎉", "⭐", "🌟", "✨", "🏆"];
+    for (var i = 0; i < 18; i++) {
+      (function (i) {
+        var s = document.createElement("span");
+        s.className = "confetti";
+        s.textContent = em[i % em.length];
+        s.style.left = Math.random() * 100 + "vw";
+        s.style.animationDelay = Math.random() * 0.4 + "s";
+        s.style.fontSize = 18 + Math.random() * 16 + "px";
+        document.body.appendChild(s);
+        setTimeout(function () { s.remove(); }, 2500);
+      })(i);
+    }
+  }
+
+  /* ============================= RENDERING ============================= */
+  function scheduleRender() {
+    if (renderTimer) return;
+    renderTimer = setTimeout(function () { renderTimer = null; renderAll(); }, 30);
+  }
+  function avatarHtml(kid, s) {
+    s = s || 24;
+    if (kid && isImg(kid.photo)) return '<img class="avatar-img" src="' + kid.photo + '" alt="" style="width:' + s + "px;height:" + s + 'px">';
+    return '<span class="avatar-mini" style="width:' + s + "px;height:" + s + "px;font-size:" + Math.round(s * 0.6) + 'px">' + esc(kid && kid.avatar ? kid.avatar : "👤") + "</span>";
+  }
+  function catPill(c) { return '<span class="pill pill-' + c + '">' + CAT_ICON[c] + " " + esc(tr("cat_" + c)) + "</span>"; }
+  function statusPill(s) { return '<span class="pill pill-' + esc(s) + '">' + esc(tr("st_" + s)) + "</span>"; }
+  function durText(ms) {
+    var m = Math.round(Math.abs(ms) / 60000), h = Math.floor(m / 60), d = Math.floor(h / 24);
+    if (d >= 1) return fmt(tr("dur_d"), { d: d, h: h % 24 });
+    if (h >= 1) return fmt(tr("dur_h"), { h: h, m: m % 60 });
+    return fmt(tr("dur_m"), { m: m });
+  }
+  function fmtDate(ms) {
+    try { return new Date(ms).toLocaleString(device.lang === "ar" ? "ar-KW" : "en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); }
+    catch (e) { return new Date(ms).toLocaleString(); }
+  }
+  function timeAgo(ms) {
+    var d = Date.now() - ms;
+    if (d < 60000) return tr("justNow");
+    if (d < 3600000) return fmt(tr("minAgo"), { n: Math.floor(d / 60000) });
+    if (d < 86400000) return fmt(tr("hrAgo"), { n: Math.floor(d / 3600000) });
+    return fmt(tr("dayAgo"), { n: Math.floor(d / 86400000) });
+  }
+  function fmtDue(t) {
+    if (t.status === "approved") return '<span class="due ok">✓ ' + esc(fmtDate(t.approvedAt || t.due)) + "</span>";
+    var diff = t.due - Date.now();
+    var rel = diff < 0 ? fmt(tr("overdue"), { t: durText(diff) }) : fmt(tr("due_in"), { t: durText(diff) });
+    return '<span class="due' + (diff < 0 && isActive(t) ? " late" : "") + '">🕒 ' + esc(rel) + "<small>" + esc(fmtDate(t.due)) + "</small></span>";
+  }
+  function prizeTag(t) {
+    if (t.prizeStatus === "unlocked") return " • " + tr("prizeUnlocked");
+    if (t.prizeStatus === "claimed") return " • " + tr("prizeActive");
+    if (t.prizeStatus === "used") return " • ✓";
+    if (t.status !== "approved") return " • " + tr("prizeAfter");
+    return "";
+  }
+  function btn(action, cls, label, id) {
+    return '<button type="button" class="btn btn-sm ' + cls + '" data-action="' + action + '" data-id="' + esc(id) + '">' + esc(label) + "</button>";
+  }
+
+  function taskCard(t, asParent) {
+    var kid = findKid(t.kidId) || { name: "?", avatar: "👤" };
+    var nCom = Object.keys(t.comments || {}).length;
+    var h = '<div class="task-card st-' + esc(t.status) + '" id="task-' + esc(t.id) + '">';
+    h += '<div class="task-top"><div class="tag-group">';
+    if (asParent) h += '<span class="pill pill-kid">' + avatarHtml(kid, 18) + " " + esc(kid.name) + "</span>";
+    h += catPill(t.category) + '<span class="subj">' + esc(subjLabel(t.subject)) + "</span>";
+    if (t.repeat && t.repeat !== "none") h += '<span class="subj">' + esc(tr("repeat_" + t.repeat)) + "</span>";
+    h += "</div>" + statusPill(t.status) + "</div>";
+    h += '<div><div class="task-title">' + esc(t.title) + "</div>" + (t.description ? '<div class="task-desc">' + esc(t.description) + "</div>" : "") + "</div>";
+    if (t.parentPhotos.length) h += '<button type="button" class="link-btn" data-action="view-photos" data-id="' + esc(t.id) + '" data-list="parentPhotos">📎 ' + esc(fmt(tr("viewAttach"), { n: t.parentPhotos.length })) + "</button>";
+    h += '<div class="reward-row"><span class="star-chip">' + esc(fmt(tr("stars_n"), { n: t.stars || 1 })) + "</span>" + (t.prize ? '<span class="prize-box">🎁 ' + esc(t.prize + prizeTag(t)) + "</span>" : "") + "</div>";
+    if (t.status === "postponed" && t.postpone) {
+      h += '<div class="info-box purple"><strong>⏸ ' + esc(fmt(tr("postponeInfo"), { date: fmtDate(t.postpone.newDue) })) + "</strong><div>" + esc(tr("reasonLbl")) + ": " + esc(t.postpone.reason) + "</div></div>";
+    }
+    if (["submitted", "approved", "returned"].indexOf(t.status) >= 0 && (t.kidNote || t.photos.length)) {
+      h += '<div class="info-box green"><div>💬 <strong>' + esc(kid.name) + ":</strong> " + esc(t.kidNote || "") + "</div>";
+      if (t.photos.length) h += '<button type="button" class="link-btn" data-action="view-photos" data-id="' + esc(t.id) + '" data-list="photos">📸 ' + esc(fmt(tr("viewPhotos"), { n: t.photos.length })) + "</button>";
+      h += "</div>";
+    }
+    if (t.parentFeedback) h += '<div class="info-box blue"><div><strong>' + esc(tr("parentNoteLbl")) + ":</strong> " + esc(t.parentFeedback) + "</div></div>";
+
+    var b = "", chat = "💬" + (nCom ? " " + nCom : "");
+    if (asParent) {
+      if (t.status === "submitted") b += btn("open-review", "btn-success", "✅ " + tr("btn_review"), t.id);
+      if (t.status === "postponed") { b += btn("postpone-accept", "btn-success", "📅 " + tr("btn_accept"), t.id); b += btn("postpone-refuse", "btn-ghost", tr("btn_refuse"), t.id); }
+      if (["pending", "inprogress", "returned"].indexOf(t.status) >= 0) b += btn("remind", "btn-warning", "🔔 " + tr("btn_remind"), t.id);
+      b += btn("open-chat", "btn-ghost", chat, t.id);
+      b += btn("open-assign", "btn-ghost", "✏️", t.id);
+      b += btn("delete-task", "btn-danger", "🗑", t.id);
+    } else {
+      if (t.status === "pending" || t.status === "returned") b += btn("kid-start", "btn-ghost", "▶️ " + tr("btn_start"), t.id);
+      if (isActive(t)) {
+        b += btn("open-submit", "btn-success", "✅ " + tr("btn_done"), t.id);
+        if (t.status !== "postponed") b += btn("open-postpone", "btn-warning", "⏸ " + tr("btn_postpone"), t.id);
+      }
+      b += btn("open-chat", "btn-ghost", chat, t.id);
+    }
+    h += '<div class="task-footer">' + fmtDue(t) + '<div class="btn-row">' + b + "</div></div></div>";
+    return h;
+  }
+
+  function renderSyncPill() {
+    var p = $("sync-pill");
+    if (!p) return;
+    p.className = "sync-pill " + cloud.status;
+    $("sync-text").textContent = tr("sync_" + cloud.status);
+  }
+  function renderBadge() {
+    var n = unreadCount(), b = $("notif-badge");
+    b.textContent = n > 9 ? "9+" : n;
+    b.classList.toggle("hidden", n === 0);
+    document.title = (n ? "(" + n + ") " : "") + tr("appTitle");
+    try { if (navigator.setAppBadge) { if (n) navigator.setAppBadge(n); else navigator.clearAppBadge(); } } catch (e) {}
+  }
+  function renderRoleBar() {
+    var bar = $("role-bar"), h = "";
+    if (device.lockedKid) {
+      var k = findKid(device.lockedKid);
+      if (sessionParent) {
+        h += '<span class="role-tab active">👨‍👩‍👧 ' + esc(tr("parentTab")) + "</span>";
+        h += '<button type="button" class="role-tab" data-action="back-to-kid">↩ ' + esc(fmt(tr("backTo"), { name: k ? k.name : tr("kid") })) + "</button>";
+      } else {
+        h += '<span class="role-tab active">' + avatarHtml(k, 22) + " " + esc(k ? k.name : "…") + "</span>";
+        h += '<button type="button" class="role-tab" data-action="unlock-parent">🔒 ' + esc(tr("parentTab")) + "</button>";
+      }
+    } else {
+      h += '<button type="button" class="role-tab' + (device.role === "parent" ? " active" : "") + '" data-action="switch-role" data-role="parent">👨‍👩‍👧 <span>' + esc(tr("parentTab")) + "</span></button>";
+      state.kids.forEach(function (k) {
+        h += '<button type="button" class="role-tab' + (device.role === k.id ? " active" : "") + '" data-action="switch-role" data-role="' + esc(k.id) + '">' + avatarHtml(k, 22) + "<span>" + esc(k.name) + "</span></button>";
+      });
+    }
+    bar.innerHTML = h;
+  }
+
+  function renderParent() {
+    var el = $("view-parent"), all = taskArr(), h = "";
+    var cnt = function (f) { return all.filter(f).length; };
+    var cActive = cnt(function (t) { return ["pending", "inprogress", "returned"].indexOf(t.status) >= 0; });
+    var cWait = cnt(function (t) { return t.status === "submitted"; });
+    var cPost = cnt(function (t) { return t.status === "postponed"; });
+    var cAppr = cnt(function (t) { return t.status === "approved"; });
+    var cOver = cnt(isOverdue);
+
+    if (!cloud.on) h += '<div class="notice info"><div style="flex:1;min-width:200px"><div class="b">' + esc(tr("cloudOffTitle")) + '</div><div class="muted-sm">' + esc(tr("cloudOffMsg")) + '</div></div><button type="button" class="btn btn-sm btn-primary" data-action="open-settings">' + esc(tr("openSettings")) + "</button></div>";
+    if (!state.settings.pinHash) h += '<div class="notice warn"><div class="b" style="flex:1;min-width:200px;font-size:12px">' + esc(tr("pinWarn")) + '</div><button type="button" class="btn btn-sm btn-warning" data-action="open-settings">' + esc(tr("setPin")) + "</button></div>";
+
+    h += '<div class="card"><h2 style="margin:0;font-size:18px;font-weight:800">' + esc(tr("parentTitle")) + '</h2><p class="muted-sm" style="margin:3px 0 0">' + esc(tr("parentSub")) + "</p>";
+    h += '<div class="stats-grid">' +
+      '<button type="button" class="stat-box" data-action="parent-filter" data-filter="all"><div class="stat-label">' + esc(tr("statActive")) + '</div><div class="stat-num">' + cActive + "</div></button>" +
+      '<button type="button" class="stat-box amber" data-action="parent-filter" data-filter="submitted"><div class="stat-label" style="color:#92400e">' + esc(tr("statWaiting")) + '</div><div class="stat-num" style="color:#d97706">' + cWait + "</div></button>" +
+      '<button type="button" class="stat-box purple" data-action="parent-filter" data-filter="postponed"><div class="stat-label" style="color:#6b21a8">' + esc(tr("statPostponed")) + '</div><div class="stat-num" style="color:#9333ea">' + cPost + "</div></button>" +
+      '<button type="button" class="stat-box green" data-action="parent-filter" data-filter="approved"><div class="stat-label" style="color:#065f46">' + esc(tr("statApproved")) + '</div><div class="stat-num" style="color:#059669">' + cAppr + "</div></button></div>";
+    h += '<div class="parent-actions"><button type="button" class="btn btn-primary" data-action="open-assign">' + esc(tr("assignBtn")) + "</button>" +
+      '<button type="button" class="btn btn-ghost" data-action="open-message">' + esc(tr("messageBtn")) + "</button>" +
+      '<button type="button" class="btn btn-ghost" data-action="open-kids">' + esc(tr("kidsBtn")) + "</button>" +
+      (notifPerm() === "default" ? '<button type="button" class="btn btn-warning" data-action="notif-enable">' + esc(tr("enableAlerts")) + "</button>" : "") +
+      (all.length === 0 ? '<button type="button" class="btn btn-warning" data-action="load-samples">' + esc(tr("sampleBtn")) + "</button>" : "") + "</div></div>";
+
+    if (state.kids.length) {
+      h += '<div class="kid-cards">' + state.kids.map(function (k) {
+        var mine = all.filter(function (t) { return t.kidId === k.id; });
+        var todo = mine.filter(isActive).length, w = mine.filter(function (t) { return t.status === "submitted"; }).length;
+        return '<button type="button" class="kid-card' + (ui.pf === k.id ? " active" : "") + '" data-action="parent-filter" data-filter="' + esc(k.id) + '">' + avatarHtml(k, 44) +
+          '<div class="kc-name">' + esc(k.name) + '</div><div class="kc-stars">⭐ ' + kidStars(k.id) + '</div><div class="kc-meta">📌 ' + todo + " • ⏳ " + w + "</div></button>";
+      }).join("") + "</div>";
+    } else {
+      h += '<div class="notice warn"><div class="b">' + esc(tr("noKids")) + '</div><button type="button" class="btn btn-sm btn-primary" data-action="open-kids">' + esc(tr("kidsBtn")) + "</button></div>";
+    }
+
+    var claimed = all.filter(function (t) { return t.prize && t.prizeStatus === "claimed"; });
+    if (claimed.length) {
+      h += '<div class="card" style="background:#fffbeb;border:2px solid #fcd34d"><div class="b" style="color:#78350f;margin-bottom:8px">' + esc(tr("activePrizes")) + "</div>" +
+        claimed.map(function (t) {
+          var mins = t.claimedAt ? Math.max(1, Math.round((Date.now() - t.claimedAt) / 60000)) : 1;
+          return '<div class="row wrap" style="justify-content:space-between;background:#fff;border:1px solid #fde68a;border-radius:12px;padding:10px;margin-bottom:6px"><div><div class="b">' + esc(kidName(t.kidId)) + " — " + esc(t.prize) + '</div><div class="muted-sm">' + esc(fmt(tr("startedAgo"), { m: mins })) + "</div></div>" + btn("end-prize", "btn-ghost", tr("endPrize"), t.id) + "</div>";
+        }).join("") + "</div>";
+    }
+
+    var chips = [["all", tr("f_all")], ["submitted", tr("f_waiting") + " (" + cWait + ")"], ["postponed", tr("f_postponed") + " (" + cPost + ")"], ["overdue", tr("f_overdue") + " (" + cOver + ")"], ["today", tr("f_today")], ["approved", tr("f_done")]];
+    h += '<div class="chips-row">' + chips.map(function (c) {
+      return '<button type="button" class="chip' + (ui.pf === c[0] ? " active" : "") + '" data-action="parent-filter" data-filter="' + c[0] + '">' + esc(c[1]) + "</button>";
+    }).join("") + "</div>";
+
+    var pf = ui.pf;
+    var list = sortTasks(all.filter(function (t) {
+      if (pf === "all") return true;
+      if (pf === "submitted" || pf === "postponed" || pf === "approved") return t.status === pf;
+      if (pf === "overdue") return isOverdue(t);
+      if (pf === "today") return isToday(t) && t.status !== "approved";
+      return t.kidId === pf;
+    }));
+    h += '<div class="task-list">' + (list.length ? list.map(function (t) { return taskCard(t, true); }).join("") : '<div class="card empty-sm">' + esc(tr("emptyParent")) + "</div>") + "</div>";
+    el.innerHTML = h;
+  }
+
+  function renderKid() {
+    var el = $("view-kid"), kid = findKid(currentRole()), h = "";
+    if (!kid) {
+      var msg = !getCfg() ? tr("notConnected") : (cloud.loaded.kids ? tr("kidNotFound") : "⏳ " + tr("waitingCloud"));
+      el.innerHTML = '<div class="card center" style="padding:30px;font-weight:700">' + esc(msg) + "</div>";
+      return;
+    }
+    var mine = taskArr().filter(function (t) { return t.kidId === kid.id; });
+    var stars = kidStars(kid.id);
+    var done = mine.filter(function (t) { return t.status === "approved" || t.status === "submitted"; }).length;
+    var pct = mine.length ? Math.round(done / mine.length * 100) : 0;
+    var skills = (kid.skills || "").split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+
+    h += '<div class="kid-hero"><div class="kid-hero-top"><div class="row" style="gap:12px"><div class="kid-avatar-lg">' + (isImg(kid.photo) ? '<img src="' + kid.photo + '" alt="">' : esc(kid.avatar)) + "</div><div>" +
+      (kid.grade ? '<span class="grade-chip">' + esc(kid.grade) + "</span>" : "") +
+      '<h2 class="hero-name">' + esc(fmt(tr("heroHi"), { name: kid.name })) + '</h2><div class="hero-sub">' + esc(tr("heroSub")) + "</div></div></div>" +
+      '<div class="stars-card"><div class="stars-num">' + stars + ' ⭐</div><div class="stars-lbl">' + esc(tr("starsLbl")) + "</div></div></div>" +
+      (skills.length ? '<div class="skills-strip">' + skills.map(function (s) { return '<span class="skill-badge">⭐ ' + esc(s) + "</span>"; }).join("") + "</div>" : "") +
+      '<div class="prog"><div class="row" style="justify-content:space-between;font-size:12px;font-weight:700"><span>' + esc(tr("progressLbl")) + "</span><span>" + pct + '%</span></div><div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div></div></div>';
+
+    var perm = notifPerm();
+    h += '<div class="kid-actions"><button type="button" class="btn btn-primary" data-action="open-message">💬 ' + esc(tr("msgParentBtn")) + "</button>" +
+      (perm === "default" || perm === "unsupported" ? '<button type="button" class="btn btn-warning" data-action="notif-enable">🔔 ' + esc(tr("enableNotifBtn")) + "</button>" : "") + "</div>";
+
+    var prizes = mine.filter(function (t) { return t.prize && t.status === "approved" && (t.prizeStatus === "unlocked" || t.prizeStatus === "claimed"); });
+    h += '<div class="wallet-card"><div class="row" style="justify-content:space-between"><div class="wallet-h">🏆 ' + esc(tr("myPrizes")) + '</div><span class="wallet-count">' + prizes.length + '</span></div><div class="wallet-scroll">' +
+      (prizes.length ? prizes.map(function (p) {
+        return '<div class="prize-ticket"><div><div class="b">' + esc(p.prize) + '</div><div class="muted-sm">' + esc(p.title) + "</div></div>" +
+          (p.prizeStatus === "claimed" ? '<div class="in-use">' + esc(tr("prizeInUse")) + "</div>" : btn("claim-prize", "btn-claim", "🎁 " + tr("claimBtn"), p.id)) + "</div>";
+      }).join("") : '<div class="muted-sm" style="color:#92400e;padding:4px 0">' + esc(tr("noPrizes")) + "</div>") + "</div></div>";
+
+    var nTodo = mine.filter(isActive).length, nWait = mine.filter(function (t) { return t.status === "submitted"; }).length;
+    var chips = [["todo", tr("f_todo") + " (" + nTodo + ")"], ["submitted", tr("f_waiting") + " (" + nWait + ")"], ["approved", tr("f_done")], ["all", tr("f_all")]];
+    h += '<div class="chips-row">' + chips.map(function (c) {
+      return '<button type="button" class="chip' + (ui.kf === c[0] ? " active" : "") + '" data-action="kid-filter" data-filter="' + c[0] + '">' + esc(c[1]) + "</button>";
+    }).join("") + "</div>";
+
+    var list = sortTasks(mine.filter(function (t) {
+      if (ui.kf === "todo") return isActive(t);
+      if (ui.kf === "all") return true;
+      return t.status === ui.kf;
+    }));
+    h += '<div class="task-list">' + (list.length ? list.map(function (t) { return taskCard(t, false); }).join("") : '<div class="card empty-sm">' + esc(tr("emptyKid")) + "</div>") + "</div>";
+    el.innerHTML = h;
+  }
+
+  function renderAll() {
+    if (device.role !== "parent" && !device.lockedKid && state.kids.length && !findKid(device.role)) { device.role = "parent"; saveDevice(); }
+    document.documentElement.lang = device.lang;
+    document.documentElement.dir = device.lang === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = tr(el.getAttribute("data-i18n")); });
+    $("btn-lang").textContent = device.lang === "en" ? "عربي" : "EN";
+    $("btn-share").classList.toggle("hidden", !isParent());
+    renderSyncPill();
+    renderRoleBar();
+    var p = isParent();
+    $("view-parent").classList.toggle("hidden", !p);
+    $("view-kid").classList.toggle("hidden", p);
+    if (p) renderParent(); else renderKid();
+    renderBadge();
+  }
+
+  /* =============================== SHEETS =============================== */
+  function sheetHead(title, sub) {
+    return '<div class="modal-head"><div style="min-width:0"><h3>' + esc(title) + "</h3>" + (sub ? '<div class="muted-sm">' + esc(sub) + "</div>" : "") + '</div><button type="button" class="icon-btn" data-action="close-sheet">✕</button></div>';
+  }
+  function openSheet(html, info) {
+    ui.sheet = info || {};
+    $("sheet-box").innerHTML = html;
+    $("sheet").classList.remove("hidden");
+    $("sheet-box").scrollTop = 0;
+    document.body.style.overflow = "hidden";
+  }
+  function closeSheet() {
+    $("sheet").classList.add("hidden");
+    $("sheet-box").innerHTML = "";
+    ui.sheet = null; ui.gallery = null;
+    document.body.style.overflow = "";
+  }
+
+  /* ----- photo pickers inside sheets ----- */
+  function photoList(kind) {
+    if (kind === "assign" && ui.assign) return ui.assign.photos;
+    if (kind === "submit" && ui.submit) return ui.submit.photos;
+    return null;
+  }
+  function renderPhotoArea(kind) {
+    var box = $("ph-" + kind);
+    if (!box) return;
+    var arr = photoList(kind) || [];
+    box.innerHTML = '<div class="thumbs">' + arr.map(function (ref, i) {
+      var s = photoSrc(ref, function () { renderPhotoArea(kind); });
+      var img = s ? '<img class="thumb" src="' + s + '" data-zoom alt="">' : '<div class="thumb">' + (s === "" ? "⏳" : "⚠️") + "</div>";
+      return '<div class="thumb-wrap">' + img + '<button type="button" class="thumb-x" data-action="remove-photo" data-list="' + kind + '" data-idx="' + i + '">✕</button></div>';
+    }).join("") + (arr.length < 4 ? '<label class="add-photo">📷<span>' + esc(tr("addPhoto")) + '</span><input type="file" accept="image/*" multiple data-upload="' + kind + '" style="display:none"></label>' : "") + "</div>";
+  }
+  function compressImage(file, max, q, square) {
+    return new Promise(function (res, rej) {
+      var r = new FileReader();
+      r.onerror = rej;
+      r.onload = function () {
+        var img = new Image();
+        img.onerror = rej;
+        img.onload = function () {
+          var c = document.createElement("canvas"), x = c.getContext("2d");
+          var w = img.width, h = img.height, sx = 0, sy = 0, sw = w, sh = h;
+          if (square) { var m = Math.min(w, h); sx = (w - m) / 2; sy = (h - m) / 2; sw = sh = m; }
+          var sc = Math.min(1, max / Math.max(sw, sh));
+          c.width = Math.round(sw * sc); c.height = Math.round(sh * sc);
+          x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+          x.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+          res(c.toDataURL("image/jpeg", q));
+        };
+        img.src = r.result;
+      };
+      r.readAsDataURL(file);
+    });
+  }
+
+  /* ----- Assign / edit task ----- */
+  function openAssign(editId) {
+    if (!state.kids.length) { toast(tr("addKidsFirst"), "", "warn"); openKids(); return; }
+    var t = editId ? state.tasks[editId] : null;
+    var firstKid = findKid(ui.pf) ? ui.pf : state.kids[0].id;
+    ui.assign = { editId: t ? t.id : "", kids: t ? [t.kidId] : [firstKid], cat: t ? t.category : "homework", photos: t ? t.parentPhotos.slice() : [], origPhotos: t ? t.parentPhotos.slice() : [] };
+    var due = t ? t.due : Math.ceil((Date.now() + 3 * 3600e3) / 1800e3) * 1800e3;
+    var subj = t ? t.subject : "Math";
+    var subjOpts = SUBJECTS.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === subj ? " selected" : "") + ">" + s[0] + " / " + s[1] + "</option>"; }).join("");
+    if (t && !SUBJECTS.some(function (s) { return s[0] === subj; })) subjOpts += '<option value="' + esc(subj) + '" selected>' + esc(subj) + "</option>";
+    var rep = t ? t.repeat : "none", stars = t ? t.stars : 1;
+    var h = sheetHead(t ? tr("editTask") : tr("assignTitle")) +
+      '<div class="form-group"><label class="form-label">' + esc(tr(t ? "childLabel" : "childrenLabel")) + '</label><div class="grid-3" id="as-kids"></div></div>' +
+      '<div class="form-group"><label class="form-label">' + esc(tr("typeLabel")) + '</label><div class="grid-2" id="as-cats"></div></div>' +
+      '<div class="form-group"><label class="form-label">' + esc(tr("titleLabel")) + '</label><input id="as-title" class="form-control" value="' + esc(t ? t.title : "") + '" placeholder="' + esc(tr("titlePh")) + '"></div>' +
+      '<div class="grid-2 form-group"><div><label class="form-label">' + esc(tr("subjectLabel")) + '</label><select id="as-subject" class="form-control">' + subjOpts + "</select></div>" +
+      '<div><label class="form-label">' + esc(tr("dueLabel")) + '</label><input type="datetime-local" id="as-due" class="form-control" value="' + toLocalInput(due) + '"></div></div>' +
+      '<div class="grid-2 form-group"><div><label class="form-label">' + esc(tr("repeatLabel")) + '</label><select id="as-repeat" class="form-control">' +
+      ["none", "daily", "weekly"].map(function (r) { return '<option value="' + r + '"' + (r === rep ? " selected" : "") + ">" + esc(tr("repeat_" + r)) + "</option>"; }).join("") + "</select></div>" +
+      '<div><label class="form-label">' + esc(tr("starsLabel")) + '</label><select id="as-stars" class="form-control">' +
+      [1, 2, 3, 5].map(function (n) { return '<option value="' + n + '"' + (n === stars ? " selected" : "") + ">" + n + " ⭐</option>"; }).join("") + "</select></div></div>" +
+      '<div class="form-group"><label class="form-label">' + esc(tr("notesLabel")) + '</label><textarea id="as-desc" class="form-control" rows="2" placeholder="' + esc(tr("notesPh")) + '">' + esc(t ? t.description : "") + "</textarea></div>" +
+      '<div class="form-group"><label class="form-label">' + esc(tr("attachLabel")) + '</label><div id="ph-assign"></div></div>' +
+      '<div class="form-group prize-area"><label class="form-label" style="color:#78350f">' + esc(tr("prizeLabel")) + '</label><div class="grid-2" id="as-prizes" style="margin-bottom:8px"></div>' +
+      '<div class="row"><input id="as-prize" class="form-control" value="' + esc(t ? t.prize : "") + '" placeholder="' + esc(tr("prizeCustomPh")) + '"><button type="button" class="btn btn-sm btn-warning" data-action="save-prize-preset">' + esc(tr("savePreset")) + "</button></div></div>" +
+      '<button type="button" class="btn btn-primary w100" data-action="submit-assign">' + esc(t ? tr("saveTask") : tr("sendTask")) + "</button>";
+    openSheet(h, { type: "assign" });
+    renderAssignPickers();
+    renderPhotoArea("assign");
+  }
+  function renderAssignPickers() {
+    var a = ui.assign;
+    if (!a) return;
+    var kb = $("as-kids");
+    if (kb) kb.innerHTML = state.kids.map(function (k) {
+      return '<button type="button" class="select-pill' + (a.kids.indexOf(k.id) >= 0 ? " selected" : "") + '" data-action="as-kid" data-kid="' + esc(k.id) + '">' + avatarHtml(k, 22) + "<span>" + esc(k.name) + "</span></button>";
+    }).join("");
+    var cb = $("as-cats");
+    if (cb) cb.innerHTML = CATS.map(function (c) {
+      return '<button type="button" class="select-pill' + (a.cat === c ? " selected" : "") + '" data-action="as-cat" data-cat="' + c + '">' + CAT_ICON[c] + " " + esc(tr("cat_" + c)) + "</button>";
+    }).join("");
+    var pb = $("as-prizes"), cur = (($("as-prize") || {}).value || "").trim();
+    if (pb) pb.innerHTML = '<button type="button" class="select-pill' + (!cur ? " prize-selected" : "") + '" data-action="pick-prize" data-idx="-1">' + esc(tr("starsOnly")) + "</button>" +
+      state.settings.prizes.map(function (p, i) {
+        var on = cur && (cur === p.en || cur === p.ar);
+        return '<button type="button" class="select-pill' + (on ? " prize-selected" : "") + '" data-action="pick-prize" data-idx="' + i + '">' + esc(prizeLabel(p)) + "</button>";
+      }).join("");
+  }
+  function submitAssign() {
+    var a = ui.assign;
+    if (!a) return;
+    var title = $("as-title").value.trim();
+    if (!title) { toast(tr("needTitle"), "", "warn"); return; }
+    var due = fromLocalInput($("as-due").value);
+    if (!due) { toast(tr("needDue"), "", "warn"); return; }
+    if (!a.kids.length) { toast(tr("needKid"), "", "warn"); return; }
+    var prize = $("as-prize").value.trim();
+    var base = {
+      category: a.cat, title: title, subject: $("as-subject").value, due: due,
+      repeat: $("as-repeat").value, stars: +$("as-stars").value || 1,
+      description: $("as-desc").value.trim(), prize: prize
+    };
+    if (a.editId) {
+      var t = state.tasks[a.editId];
+      if (!t) { closeSheet(); return; }
+      var stored = storePhotos(a.photos);
+      deletePhotos(a.origPhotos.filter(function (r) { return stored.indexOf(r) < 0; }));
+      var f = Object.assign({}, base, { kidId: a.kids[0], parentPhotos: stored });
+      if (!prize) f.prizeStatus = "none";
+      else if (t.status === "approved") { if (t.prizeStatus === "none" || t.prizeStatus === "locked") f.prizeStatus = "unlocked"; }
+      else f.prizeStatus = "locked";
+      patchTask(t.id, f);
+      closeSheet();
+      toast(tr("taskUpdated"), title, "success");
+    } else {
+      a.kids.forEach(function (kidId) {
+        var nt = newTask(Object.assign({}, base, { kidId: kidId, parentPhotos: storePhotos(a.photos.slice()) }));
+        putTask(nt);
+        notify(kidId, "newTask", { title: title, extra: prize ? " • 🎁 " + prize : "" }, nt.id);
+      });
+      closeSheet();
+      toast(tr("taskSent"), a.kids.map(kidName).join(", "), "success");
+    }
+  }
+
+  /* ----- Kid: submit / postpone ----- */
+  function openSubmit(id) {
+    var t = state.tasks[id];
+    if (!t) return;
+    ui.submit = { id: id, photos: t.photos.slice(), orig: t.photos.slice() };
+    openSheet(sheetHead(tr("submitTitle"), t.title) +
+      '<div class="form-group"><label class="form-label">' + esc(tr("submitPhotosLbl")) + '</label><div id="ph-submit"></div></div>' +
+      '<div class="form-group"><label class="form-label">' + esc(tr("submitNoteLbl")) + '</label><textarea id="sb-note" class="form-control" rows="3" placeholder="' + esc(tr("submitNotePh")) + '">' + esc(t.kidNote || "") + "</textarea></div>" +
+      '<button type="button" class="btn btn-success w100" data-action="send-submit">📤 ' + esc(tr("sendSubmit")) + "</button>", { type: "submit", id: id });
+    renderPhotoArea("submit");
+  }
+  function sendSubmit() {
+    var s = ui.submit, t = s && state.tasks[s.id];
+    if (!t) { closeSheet(); return; }
+    var stored = storePhotos(s.photos);
+    deletePhotos(s.orig.filter(function (r) { return stored.indexOf(r) < 0; }));
+    patchTask(t.id, { status: "submitted", kidNote: $("sb-note").value.trim(), photos: stored, submittedAt: Date.now(), postpone: null });
+    notify("parent", "done", { kid: kidName(t.kidId), title: t.title, n: stored.length }, t.id);
+    closeSheet();
+    toast(tr("submitted"), "", "success");
+    celebrate();
+  }
+  function openPostpone(id) {
+    var t = state.tasks[id];
+    if (!t) return;
+    var def = Math.max(t.due, Date.now()) + 864e5;
+    openSheet(sheetHead(tr("postponeTitle"), t.title) +
+      '<div class="form-group"><label class="form-label">' + esc(tr("reasonLbl")) + '</label><div class="chips-wrap">' +
+      ["r_sick", "r_busy", "r_help", "r_time"].map(function (k) { return '<button type="button" class="chip" data-action="reason-chip">' + esc(tr(k)) + "</button>"; }).join("") +
+      '</div><textarea id="pp-reason" class="form-control" rows="2" style="margin-top:8px" placeholder="' + esc(tr("reasonPh")) + '"></textarea></div>' +
+      '<div class="form-group"><label class="form-label">' + esc(tr("newDateLbl")) + '</label><input type="datetime-local" id="pp-date" class="form-control" value="' + toLocalInput(def) + '"></div>' +
+      '<button type="button" class="btn btn-warning w100" data-action="send-postpone" data-id="' + esc(id) + '">⏸ ' + esc(tr("sendPostpone")) + "</button>", { type: "postpone", id: id });
+  }
+  function sendPostpone(b) {
+    var t = state.tasks[b.dataset.id];
+    if (!t) { closeSheet(); return; }
+    var reason = $("pp-reason").value.trim();
+    if (!reason) { toast(tr("needReason"), "", "warn"); return; }
+    var nd = fromLocalInput($("pp-date").value) || Date.now() + 864e5;
+    patchTask(t.id, { status: "postponed", postpone: { reason: reason, newDue: nd, at: Date.now() } });
+    notify("parent", "postponed", { kid: kidName(t.kidId), title: t.title, reason: reason }, t.id);
+    closeSheet();
+    toast(tr("postponeSent"), "", "success");
+  }
+
+  /* ----- Parent: review ----- */
+  function openReview(id) {
+    var t = state.tasks[id];
+    if (!t) return;
+    ui.reviewId = id;
+    var k = findKid(t.kidId) || { name: "?" };
+    openSheet(sheetHead(tr("reviewTitle"), k.name + " • " + subjLabel(t.subject)) +
+      '<div class="task-title" style="margin-bottom:8px">' + esc(t.title) + "</div>" +
+      '<div class="reward-row" style="margin-bottom:10px"><span class="star-chip">' + esc(fmt(tr("stars_n"), { n: t.stars })) + "</span>" + (t.prize ? '<span class="prize-box">🎁 ' + esc(t.prize) + "</span>" : "") + "</div>" +
+      '<div class="info-box green" style="margin-bottom:10px"><div>💬 <strong>' + esc(k.name) + ":</strong> " + (t.kidNote ? esc(t.kidNote) : "<em>" + esc(tr("kidNoteNone")) + "</em>") + "</div></div>" +
+      '<div id="gallery" class="gallery"></div>' +
+      '<div class="form-group"><label class="form-label">' + esc(tr("feedbackLbl")) + '</label><input id="rv-fb" class="form-control" placeholder="' + esc(tr("feedbackPh")) + '"></div>' +
+      '<div class="grid-2"><button type="button" class="btn btn-danger" data-action="return-task">' + esc(tr("returnBtn")) + '</button><button type="button" class="btn btn-success" data-action="approve">' + esc(tr("approveBtn")) + "</button></div>",
+      { type: "review", id: id });
+    ui.gallery = { id: id, list: "photos" };
+    renderGallery();
+  }
+  function approveTask() {
+    var t = state.tasks[ui.reviewId];
+    if (!t) { closeSheet(); return; }
+    var f = { status: "approved", parentFeedback: $("rv-fb").value.trim(), approvedAt: Date.now(), postpone: null };
+    if (t.prize) f.prizeStatus = "unlocked";
+    var snap = { kidId: t.kidId, title: t.title, stars: t.stars, prize: t.prize, repeat: t.repeat, category: t.category, subject: t.subject, description: t.description, due: t.due };
+    patchTask(t.id, f);
+    notify(snap.kidId, "approved", { title: snap.title, stars: snap.stars || 1, extra: snap.prize ? " • 🎁 " + snap.prize : "" }, t.id);
+    if (snap.repeat === "daily" || snap.repeat === "weekly") {
+      var step = snap.repeat === "daily" ? 864e5 : 6048e5, nd = snap.due + step;
+      while (nd < Date.now()) nd += step;
+      var nt = newTask({ kidId: snap.kidId, category: snap.category, title: snap.title, subject: snap.subject, due: nd, description: snap.description, prize: snap.prize, stars: snap.stars, repeat: snap.repeat });
+      putTask(nt);
+      notify(snap.kidId, "newTask", { title: nt.title, extra: "" }, nt.id);
+    }
+    closeSheet();
+    toast(tr("approvedToast"), snap.title, "success");
+  }
+  function returnTask() {
+    var t = state.tasks[ui.reviewId];
+    if (!t) { closeSheet(); return; }
+    var fb = $("rv-fb").value.trim() || tr("defaultReturn");
+    patchTask(t.id, { status: "returned", parentFeedback: fb });
+    notify(t.kidId, "returned", { title: t.title, note: fb }, t.id);
+    closeSheet();
+    toast(tr("returnedToast"), t.title, "info");
+  }
+
+  /* ----- Photo gallery ----- */
+  function openGallery(id, list) {
+    var t = state.tasks[id];
+    if (!t) return;
+    openSheet(sheetHead("📸 " + t.title) + '<div id="gallery" class="gallery"></div>', { type: "gallery", id: id });
+    ui.gallery = { id: id, list: list };
+    renderGallery();
+  }
+  function renderGallery() {
+    var box = $("gallery");
+    if (!box || !ui.gallery) return;
+    var t = state.tasks[ui.gallery.id];
+    var arr = (t && t[ui.gallery.list]) || [];
+    box.innerHTML = arr.map(function (r) {
+      var s = photoSrc(r, renderGallery);
+      return s ? '<img src="' + s + '" data-zoom alt="">' : '<div class="ph-load">' + (s === "" ? "⏳" : "⚠️") + "</div>";
+    }).join("");
+  }
+
+  /* ----- Chat per task ----- */
+  function openChat(id) {
+    var t = state.tasks[id];
+    if (!t) return;
+    openSheet(sheetHead("💬 " + tr("chat"), t.title) + '<div id="chat-list" class="chat-list"></div>' +
+      '<div class="chat-row"><input id="chat-text" class="form-control" placeholder="' + esc(tr("chatPh")) + '" autocomplete="off"><button type="button" class="btn btn-primary" data-action="send-chat">➤</button></div>', { type: "chat", id: id });
+    renderChatList();
+  }
+  function renderChatList() {
+    var box = $("chat-list");
+    if (!box || !ui.sheet) return;
+    var t = state.tasks[ui.sheet.id];
+    if (!t) { box.innerHTML = ""; return; }
+    var me = currentRole();
+    var list = Object.keys(t.comments || {}).map(function (k) { return t.comments[k]; }).filter(Boolean).sort(function (a, b) { return a.at - b.at; });
+    box.innerHTML = list.length ? list.map(function (c) {
+      var who = c.by === "parent" ? tr("parentName") : kidName(c.by);
+      return '<div class="bubble' + (c.by === me ? " me" : "") + '"><div class="b-who">' + esc(who) + " • " + esc(timeAgo(c.at)) + "</div>" + esc(c.text) + "</div>";
+    }).join("") : '<div class="empty-sm">' + esc(tr("noComments")) + "</div>";
+    box.scrollTop = box.scrollHeight;
+  }
+  function sendChat() {
+    var inp = $("chat-text");
+    if (!inp || !ui.sheet) return;
+    var text = inp.value.trim(), id = ui.sheet.id, t = state.tasks[id];
+    if (!text || !t) return;
+    var c = { id: uid("c"), by: currentRole(), text: text, at: Date.now() };
+    t.comments[c.id] = c;
+    saveLocal();
+    var r = rref("tasks/" + id + "/comments/" + c.id);
+    if (r) r.set(c).catch(cloudErr);
+    notify(c.by === "parent" ? t.kidId : "parent", "comment", { from: c.by === "parent" ? "@parent" : kidName(c.by), title: t.title, text: text }, id);
+    inp.value = "";
+    renderChatList();
+  }
+
+  /* ----- Quick messages ----- */
+  function openMessage() {
+    var p = isParent();
+    ui.msg = { kids: p ? state.kids.map(function (k) { return k.id; }) : [] };
+    var quick = p ? ["q_dinner", "q_study", "q_great", "q_call"] : ["q_help", "q_finished", "q_more", "q_home", "q_call"];
+    openSheet(sheetHead(tr("msgTitle")) +
+      (p ? '<div class="form-group"><label class="form-label">' + esc(tr("msgTo")) + '</label><div class="grid-3" id="msg-kids"></div></div>' : "") +
+      '<div class="chips-wrap" style="margin-bottom:8px">' + quick.map(function (k) { return '<button type="button" class="chip" data-action="msg-quick">' + esc(tr(k)) + "</button>"; }).join("") + "</div>" +
+      '<textarea id="msg-text" class="form-control" rows="3" placeholder="' + esc(tr("msgPh")) + '"></textarea>' +
+      '<button type="button" class="btn btn-primary w100" style="margin-top:10px" data-action="send-message">📨 ' + esc(tr("send")) + "</button>", { type: "msg" });
+    if (p) renderMsgKids();
+  }
+  function renderMsgKids() {
+    var box = $("msg-kids");
+    if (!box) return;
+    box.innerHTML = state.kids.map(function (k) {
+      return '<button type="button" class="select-pill' + (ui.msg.kids.indexOf(k.id) >= 0 ? " selected" : "") + '" data-action="msg-kid" data-kid="' + esc(k.id) + '">' + avatarHtml(k, 20) + "<span>" + esc(k.name) + "</span></button>";
+    }).join("");
+  }
+  function sendMessage() {
+    var text = $("msg-text").value.trim();
+    if (!text) return;
+    if (isParent()) {
+      if (!ui.msg.kids.length) { toast(tr("needKid"), "", "warn"); return; }
+      ui.msg.kids.forEach(function (id) { notify(id, "msg", { from: "@parent", text: text }, ""); });
+    } else {
+      notify("parent", "msg", { from: kidName(currentRole()), text: text }, "");
+    }
+    closeSheet();
+    toast(tr("msgSent"), "", "success");
+  }
+
+  /* ----- Kids editor (names, grades, skills, photos) ----- */
+  function openKids() {
+    ui.kidsDraft = state.kids.map(function (k) { return Object.assign({}, k); });
+    if (!ui.kidsDraft.length) addKidDraft();
+    openSheet(sheetHead(tr("kidsTitle"), tr("kidsSub")) + '<div id="kids-editor" class="kids-editor"></div>' +
+      '<div class="sheet-foot"><button type="button" class="btn btn-sm btn-ghost" id="btn-add-kid" data-action="add-kid">' + esc(tr("addKid")) + '</button><button type="button" class="btn btn-primary" data-action="save-kids">' + esc(tr("saveKids")) + "</button></div>", { type: "kids" });
+    renderKidsEditor();
+  }
+  function addKidDraft() {
+    var n = ui.kidsDraft.length + 1;
+    ui.kidsDraft.push({ id: uid("kid"), name: "", grade: "", skills: "", avatar: AVATARS[n % AVATARS.length], photo: "" });
+  }
+  function renderKidsEditor() {
+    var box = $("kids-editor");
+    if (!box) return;
+    box.innerHTML = ui.kidsDraft.map(function (k, i) {
+      return '<div class="kid-edit"><div class="ke-head"><strong>' + esc(tr("child")) + " #" + (i + 1) + "</strong>" +
+        (ui.kidsDraft.length > 1 ? '<button type="button" class="btn btn-sm btn-danger" data-action="remove-kid" data-idx="' + i + '">🗑</button>' : "") + "</div>" +
+        '<div class="ke-photo">' + avatarHtml(k, 56) + '<div class="row wrap"><label class="btn btn-sm btn-primary">' + esc(tr("uploadPhoto")) +
+        '<input type="file" accept="image/*" data-upload="avatar" data-idx="' + i + '" style="display:none"></label>' +
+        (k.photo ? '<button type="button" class="btn btn-sm btn-ghost" data-action="kid-remove-photo" data-idx="' + i + '">' + esc(tr("removePhoto")) + "</button>" : "") + "</div></div>" +
+        '<div class="grid-2"><div><label class="form-label">' + esc(tr("nameLbl")) + '</label><input class="form-control" data-kfield="name" data-idx="' + i + '" value="' + esc(k.name) + '"></div>' +
+        '<div><label class="form-label">' + esc(tr("gradeLbl")) + '</label><input class="form-control" data-kfield="grade" data-idx="' + i + '" value="' + esc(k.grade) + '"></div></div>' +
+        '<div><label class="form-label">' + esc(tr("skillsLbl")) + '</label><input class="form-control" data-kfield="skills" data-idx="' + i + '" value="' + esc(k.skills) + '" placeholder="Math, Quran, Football…"></div>' +
+        '<div class="emoji-row">' + AVATARS.map(function (em) {
+          return '<button type="button" class="emoji-btn' + (!k.photo && k.avatar === em ? " on" : "") + '" data-action="kid-avatar" data-idx="' + i + '" data-emo="' + em + '">' + em + "</button>";
+        }).join("") + "</div></div>";
+    }).join("");
+    var ab = $("btn-add-kid");
+    if (ab) ab.style.display = ui.kidsDraft.length >= 8 ? "none" : "";
+  }
+  function saveKids() {
+    var kids = ui.kidsDraft.map(function (k, i) {
+      return { id: k.id, name: (k.name || "").trim() || tr("child") + " " + (i + 1), grade: (k.grade || "").trim(), skills: (k.skills || "").trim(), avatar: k.avatar || "👦", photo: isImg(k.photo) ? k.photo : "" };
+    });
+    var ids = kids.map(function (k) { return k.id; });
+    taskArr().forEach(function (t) { if (ids.indexOf(t.kidId) < 0) removeTask(t.id); });
+    state.kids = kids;
+    saveLocal();
+    var r = rref("kids");
+    if (r) r.set(clean(kids)).catch(cloudErr);
+    if (!device.lockedKid && device.role !== "parent" && ids.indexOf(device.role) < 0) { device.role = "parent"; saveDevice(); }
+    if (["all", "submitted", "postponed", "overdue", "today", "approved"].indexOf(ui.pf) < 0 && ids.indexOf(ui.pf) < 0) ui.pf = "all";
+    closeSheet();
+    renderAll();
+    toast(tr("kidsSaved"), "", "success");
+  }
+
+  /* ----- PIN ----- */
+  function openPin(onOk) {
+    ui.pinOk = onOk;
+    openSheet(sheetHead(tr("pinTitle")) + '<input id="pin-in" type="password" inputmode="numeric" maxlength="4" class="form-control pin-input" placeholder="••••" autocomplete="off">' +
+      '<button type="button" class="btn btn-primary w100" data-action="pin-submit">' + esc(tr("pinUnlock")) + "</button>", { type: "pin" });
+    setTimeout(function () { var i = $("pin-in"); if (i) i.focus(); }, 150);
+  }
+  function pinSubmit() {
+    var inp = $("pin-in"), v = inp ? inp.value.trim() : "";
+    if (hashPin(v) === state.settings.pinHash) { var cb = ui.pinOk; closeSheet(); if (cb) cb(); }
+    else { toast(tr("pinWrong"), "", "danger"); if (inp) inp.value = ""; }
+  }
+
+  /* ----- Settings ----- */
+  function openSettings() {
+    var p = isParent(), cfg = getCfg(), perm = notifPerm(), h = sheetHead(tr("settingsTitle"));
+    if (p) {
+      h += '<div class="set-sec"><div class="set-h">' + esc(tr("s_cloud")) + '</div><div class="muted-sm">' + esc(tr("s_status")) + ": <strong>" + esc(tr("sync_" + cloud.status)) + "</strong></div>" +
+        '<div class="row wrap"><span class="muted-sm">' + esc(tr("s_familyCode")) + ":</span><code>" + esc(state.familyCode) + '</code><button type="button" class="btn btn-sm btn-ghost" data-action="copy-code">📋</button></div>';
+      if (FIREBASE_CONFIG && FIREBASE_CONFIG.databaseURL) h += '<div class="muted-sm">' + esc(tr("cfgInFile")) + "</div>";
+      else h += '<textarea id="cfg-text" class="form-control mono" rows="4" placeholder="' + esc(tr("s_pasteCfg")) + '">' + (cfg ? esc(JSON.stringify(clean(cfg), null, 1)) : "") + "</textarea>" +
+        '<div class="row"><button type="button" class="btn btn-sm btn-primary" data-action="cfg-connect">' + esc(tr("connect")) + "</button>" +
+        (cfg ? '<button type="button" class="btn btn-sm btn-ghost" data-action="cfg-disconnect">' + esc(tr("disconnect")) + "</button>" : "") + "</div>";
+      h += '<details class="guide"><summary>' + esc(tr("guideTitle")) + "</summary><ol>" + ["g1", "g2", "g3", "g4", "g5"].map(function (k) { return "<li>" + esc(tr(k)) + "</li>"; }).join("") + "</ol><pre>" + esc(RULES_TEXT) + "</pre></details>" +
+        '<div class="row"><input id="join-code" class="form-control mono" placeholder="' + esc(tr("s_joinPh")) + '"><button type="button" class="btn btn-sm btn-ghost" data-action="join-code">' + esc(tr("join")) + "</button></div></div>";
+
+      h += '<div class="set-sec"><div class="set-h">' + esc(tr("s_pin")) + "</div>" + (state.settings.pinHash ? '<div class="muted-sm">' + esc(tr("pinSet")) + "</div>" : "") +
+        '<div class="row"><input id="pin-new" type="password" inputmode="numeric" maxlength="4" class="form-control" placeholder="' + esc(tr("pinPh")) + '" autocomplete="off">' +
+        '<button type="button" class="btn btn-sm btn-primary" data-action="pin-save">' + esc(tr("savePin")) + "</button>" +
+        (state.settings.pinHash ? '<button type="button" class="btn btn-sm btn-ghost" data-action="pin-remove">' + esc(tr("removePin")) + "</button>" : "") + "</div></div>";
+    }
+    h += '<div class="set-sec"><div class="set-h">' + esc(tr("s_notif")) + '</div><div class="muted-sm">' + esc(tr("notifStatus_" + perm)) + "</div>" +
+      (perm === "unsupported" ? '<div class="muted-sm">' + esc(tr("notifIos")) + "</div>" : "") +
+      '<div class="row">' + (perm === "default" ? '<button type="button" class="btn btn-sm btn-primary" data-action="notif-enable">' + esc(tr("enableNotifBtn")) + "</button>" : "") +
+      '<button type="button" class="btn btn-sm btn-ghost" data-action="notif-test">' + esc(tr("testNotif")) + "</button></div></div>";
+    if (p) {
+      h += '<div class="set-sec"><div class="set-h">' + esc(tr("s_backup")) + '</div><div class="row wrap"><button type="button" class="btn btn-sm btn-ghost" data-action="export">⬇️ ' + esc(tr("exportBtn")) + "</button>" +
+        '<label class="btn btn-sm btn-ghost">⬆️ ' + esc(tr("importBtn")) + '<input type="file" accept="application/json,.json" data-upload="import" style="display:none"></label></div>' +
+        '<button type="button" class="btn btn-sm btn-ghost" data-action="cleanup">' + esc(tr("s_cleanup")) + "</button></div>";
+    }
+    if (device.lockedKid && !p) h += '<button type="button" class="btn btn-ghost w100" style="margin-bottom:10px" data-action="unlock-parent">' + esc(tr("s_unlockParent")) + "</button>";
+    h += '<button type="button" class="btn btn-danger w100" data-action="reset">' + esc(tr("s_reset")) + "</button>";
+    openSheet(h, { type: "settings" });
+  }
+
+  /* ----- Share links & QR ----- */
+  function buildLink(role) {
+    var base = location.href.split("#")[0].split("?")[0];
+    var q = new URLSearchParams();
+    q.set("f", state.familyCode);
+    q.set("k", role);
+    var cfg = getCfg();
+    if (cfg && !(FIREBASE_CONFIG && FIREBASE_CONFIG.databaseURL)) {
+      var mini = clean({ apiKey: cfg.apiKey, authDomain: cfg.authDomain, databaseURL: cfg.databaseURL, projectId: cfg.projectId });
+      q.set("c", btoa(unescape(encodeURIComponent(JSON.stringify(mini)))));
+    }
+    return base + "?" + q.toString();
+  }
+  function shareTargets() {
+    return [{ id: "parent", label: tr("coParent"), sub: tr("coParentSub"), kid: { avatar: "👨‍👩‍👧" } }].concat(state.kids.map(function (k) {
+      return { id: k.id, label: fmt(tr("kidPhone"), { name: k.name }), sub: k.grade, kid: k };
+    }));
+  }
+  function openShare() {
+    var h = sheetHead(tr("shareTitle"), tr("shareSub"));
+    if (!cloud.on) h += '<div class="notice warn small">' + esc(tr("shareNoCloud")) + "</div>";
+    if (location.protocol === "file:") h += '<div class="notice warn small">' + esc(tr("shareFile")) + "</div>";
+    h += shareTargets().map(function (tg) {
+      var id = esc(tg.id), lbl = esc(tg.label);
+      return '<div class="share-item"><div class="share-top">' + avatarHtml(tg.kid, 34) + '<div><div class="b">' + lbl + '</div><div class="muted-sm">' + esc(tg.sub || "") + "</div></div></div>" +
+        '<div class="row wrap"><button type="button" class="btn btn-sm btn-primary" data-action="copy-link" data-role="' + id + '">📋 ' + esc(tr("copy")) + "</button>" +
+        '<button type="button" class="btn btn-sm btn-success" data-action="wa-link" data-role="' + id + '" data-label="' + lbl + '">WhatsApp</button>' +
+        (navigator.share ? '<button type="button" class="btn btn-sm btn-ghost" data-action="native-share" data-role="' + id + '" data-label="' + lbl + '">📤 ' + esc(tr("share")) + "</button>" : "") +
+        '<button type="button" class="btn btn-sm btn-ghost" data-action="show-qr" data-role="' + id + '">▦ QR</button></div>' +
+        '<div class="qr-box hidden" id="qr-' + id + '"></div></div>';
+    }).join("");
+    openSheet(h, { type: "share" });
+  }
+  function copyText(text) {
+    var fallback = function () {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).catch(fallback);
+    fallback();
+    return Promise.resolve();
+  }
+  function showQr(role) {
+    var box = $("qr-" + role);
+    if (!box) return;
+    if (!box.classList.contains("hidden")) { box.classList.add("hidden"); return; }
+    box.classList.remove("hidden");
+    box.textContent = "⏳";
+    var go = function () {
+      var qr = window.qrcode(0, "L");
+      qr.addData(buildLink(role));
+      qr.make();
+      box.innerHTML = qr.createImgTag(4, 8);
+    };
+    if (window.qrcode) { go(); return; }
+    loadScript("https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js").then(go).catch(function () { box.textContent = tr("qrFail"); });
+  }
+
+  /* ----- Notifications list ----- */
+  function openNotifs() {
+    var list = myNotifs(), ra = device.readAt[currentRole()] || 0;
+    openSheet(sheetHead(tr("notifsTitle")) +
+      (list.length ? '<div class="row" style="justify-content:flex-end;margin-bottom:8px"><button type="button" class="btn btn-sm btn-ghost" data-action="clear-notifs">' + esc(tr("clear")) + "</button></div>" : "") +
+      '<div class="notif-list">' + (list.length ? list.map(function (n) {
+        return '<button type="button" class="notif-item' + (n.at > ra ? " unread" : "") + '" data-action="goto-task" data-id="' + esc(n.taskId || "") + '"><div class="b">' + esc(nTitle(n)) + '</div><div class="muted-sm">' + esc(nMsg(n)) + '</div><div class="tiny">' + esc(timeAgo(n.at)) + "</div></button>";
+      }).join("") : '<div class="empty-sm">' + esc(tr("noNotifs")) + "</div>") + "</div>", { type: "notifs" });
+    device.readAt[currentRole()] = Date.now();
+    saveDevice();
+    renderBadge();
+  }
+
+  /* ----- Backup / samples ----- */
+  function doExport() {
+    var data = JSON.stringify({ app: "edusync", v: 4, exportedAt: Date.now(), familyCode: state.familyCode, kids: state.kids, tasks: state.tasks, settings: state.settings }, null, 1);
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([data], { type: "application/json" }));
+    a.download = "edusync-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function readImport(file) {
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var o = JSON.parse(r.result);
+        if (!o || !Array.isArray(o.kids)) throw new Error("bad");
+        if (!confirm(tr("confirmImport"))) return;
+        state = normState({ familyCode: state.familyCode, kids: o.kids, tasks: o.tasks || {}, notifications: {}, settings: o.settings || defaultSettings() });
+        saveLocal();
+        if (cloud.on) uploadAll().catch(cloudErr);
+        closeSheet();
+        renderAll();
+        toast(tr("imported"), "", "success");
+      } catch (e) { toast(tr("importBad"), "", "danger"); }
+    };
+    r.readAsText(file);
+  }
+  function loadSamples() {
+    if (!state.kids.length) { openKids(); return; }
+    var k = state.kids, now = Date.now();
+    var a = k[0].id, b = (k[1] || k[0]).id, c = (k[2] || k[0]).id;
+    var t2 = newTask({ kidId: b, category: "tutoring", title: "English tutoring session", subject: "English", due: now + 864e5, description: "Read the short story & practise 10 new words.", prize: prizeLabel(state.settings.prizes[0]), stars: 2 });
+    t2.status = "submitted"; t2.kidNote = "Finished reading and practised all the words!"; t2.submittedAt = now;
+    var t3 = newTask({ kidId: c, category: "school", title: "Memorize Surah Al-Mulk 1–10", subject: "Quran", due: now + 864e5, description: "Review verses 1 to 10.", prize: prizeLabel(state.settings.prizes[3]), stars: 3 });
+    t3.status = "postponed"; t3.postpone = { reason: "I have a test tomorrow", newDue: now + 2 * 864e5, at: now };
+    [
+      newTask({ kidId: a, category: "homework", title: "Math worksheet — Fractions p.22–23", subject: "Math", due: now + 2 * 36e5, description: "Solve neatly and check your answers.", prize: prizeLabel(state.settings.prizes[2]), stars: 2 }),
+      t2, t3,
+      newTask({ kidId: a, category: "home", title: "Tidy your room", subject: "Chores", due: now + 5 * 36e5, repeat: "daily", stars: 1 })
+    ].forEach(putTask);
+    toast(tr("samplesAdded"), "", "success");
+  }
+
+  /* ============================ EVENT HANDLERS ============================ */
+  var A = {
+    "close-sheet": closeSheet,
+    "close-lightbox": function () { $("lightbox").classList.add("hidden"); },
+    "toggle-lang": function () { device.lang = device.lang === "en" ? "ar" : "en"; saveDevice(); renderAll(); },
+    "switch-role": function (b) {
+      var r = b.dataset.role;
+      if (r === "parent" && device.role !== "parent" && state.settings.pinHash) {
+        openPin(function () { device.role = "parent"; saveDevice(); renderAll(); });
+        return;
+      }
+      device.role = r; ui.kf = "todo"; saveDevice(); renderAll();
+    },
+    "unlock-parent": function () {
+      if (!state.settings.pinHash) { closeSheet(); sessionParent = true; renderAll(); return; }
+      openPin(function () { sessionParent = true; renderAll(); });
+    },
+    "back-to-kid": function () { sessionParent = false; renderAll(); },
+    "parent-filter": function (b) { var f = b.dataset.filter; ui.pf = (ui.pf === f && f !== "all") ? "all" : f; renderAll(); },
+    "kid-filter": function (b) { ui.kf = b.dataset.filter; renderAll(); },
+
+    "open-assign": function (b) { openAssign(b.dataset.id || ""); },
+    "as-kid": function (b) {
+      var id = b.dataset.kid, a = ui.assign;
+      if (a.editId) a.kids = [id];
+      else { var i = a.kids.indexOf(id); if (i >= 0) { if (a.kids.length > 1) a.kids.splice(i, 1); } else a.kids.push(id); }
+      renderAssignPickers();
+    },
+    "as-cat": function (b) { ui.assign.cat = b.dataset.cat; renderAssignPickers(); },
+    "pick-prize": function (b) { var i = +b.dataset.idx; $("as-prize").value = i < 0 ? "" : prizeLabel(state.settings.prizes[i]); renderAssignPickers(); },
+    "save-prize-preset": function () {
+      var v = $("as-prize").value.trim();
+      if (!v) { toast(tr("typePrizeFirst"), "", "warn"); return; }
+      if (!state.settings.prizes.some(function (p) { return p.en === v || p.ar === v; })) { state.settings.prizes.push({ en: v, ar: v }); saveSettings(); }
+      renderAssignPickers();
+      toast(tr("presetSaved"), v, "success");
+    },
+    "remove-photo": function (b) { var arr = photoList(b.dataset.list); if (arr) arr.splice(+b.dataset.idx, 1); renderPhotoArea(b.dataset.list); },
+    "submit-assign": submitAssign,
+
+    "remind": function (b) { var t = state.tasks[b.dataset.id]; if (!t) return; notify(t.kidId, "remind", { title: t.title }, t.id); toast(tr("remindSent"), kidName(t.kidId), "success"); },
+    "delete-task": function (b) { if (!confirm(tr("confirmDelete"))) return; removeTask(b.dataset.id); toast(tr("deleted"), "", "info"); },
+    "open-review": function (b) { openReview(b.dataset.id); },
+    "approve": approveTask,
+    "return-task": returnTask,
+    "postpone-accept": function (b) {
+      var t = state.tasks[b.dataset.id]; if (!t) return;
+      patchTask(t.id, { status: "pending", due: t.postpone ? t.postpone.newDue : t.due, postpone: null });
+      notify(t.kidId, "postponeOk", { title: t.title }, t.id);
+      toast(tr("dateAccepted"), t.title, "success");
+    },
+    "postpone-refuse": function (b) {
+      var t = state.tasks[b.dataset.id]; if (!t) return;
+      patchTask(t.id, { status: "pending", postpone: null });
+      notify(t.kidId, "postponeNo", { title: t.title }, t.id);
+      toast(tr("dateKept"), t.title, "info");
+    },
+    "end-prize": function (b) { var t = state.tasks[b.dataset.id]; if (!t) return; patchTask(t.id, { prizeStatus: "used" }); toast(tr("prizeEnded"), t.prize, "info"); },
+
+    "kid-start": function (b) {
+      var t = state.tasks[b.dataset.id]; if (!t) return;
+      patchTask(t.id, { status: "inprogress", startedAt: Date.now() });
+      notify("parent", "started", { kid: kidName(t.kidId), title: t.title }, t.id);
+      toast(tr("startedToast"), "", "success");
+    },
+    "open-submit": function (b) { openSubmit(b.dataset.id); },
+    "send-submit": sendSubmit,
+    "open-postpone": function (b) { openPostpone(b.dataset.id); },
+    "reason-chip": function (b) { $("pp-reason").value = b.textContent.trim(); },
+    "send-postpone": sendPostpone,
+    "claim-prize": function (b) {
+      var t = state.tasks[b.dataset.id]; if (!t) return;
+      patchTask(t.id, { prizeStatus: "claimed", claimedAt: Date.now() });
+      notify("parent", "claimed", { kid: kidName(t.kidId), prize: t.prize }, t.id);
+      toast(tr("prizeClaimed"), t.prize, "success");
+      celebrate();
+    },
+
+    "view-photos": function (b) { openGallery(b.dataset.id, b.dataset.list); },
+    "open-chat": function (b) { openChat(b.dataset.id); },
+    "send-chat": sendChat,
+    "open-message": openMessage,
+    "msg-kid": function (b) {
+      var id = b.dataset.kid, i = ui.msg.kids.indexOf(id);
+      if (i >= 0) ui.msg.kids.splice(i, 1); else ui.msg.kids.push(id);
+      renderMsgKids();
+    },
+    "msg-quick": function (b) { $("msg-text").value = b.textContent.trim(); },
+    "send-message": sendMessage,
+
+    "open-kids": openKids,
+    "add-kid": function () { if (ui.kidsDraft.length < 8) { addKidDraft(); renderKidsEditor(); } },
+    "remove-kid": function (b) {
+      var i = +b.dataset.idx, k = ui.kidsDraft[i];
+      if (!k || ui.kidsDraft.length <= 1) return;
+      if (!confirm(fmt(tr("confirmRemoveKid"), { name: k.name || tr("child") }))) return;
+      ui.kidsDraft.splice(i, 1);
+      renderKidsEditor();
+    },
+    "kid-avatar": function (b) { var k = ui.kidsDraft[+b.dataset.idx]; if (k) { k.avatar = b.dataset.emo; k.photo = ""; renderKidsEditor(); } },
+    "kid-remove-photo": function (b) { var k = ui.kidsDraft[+b.dataset.idx]; if (k) { k.photo = ""; renderKidsEditor(); } },
+    "save-kids": saveKids,
+
+    "open-settings": openSettings,
+    "copy-code": function () { copyText(state.familyCode); toast(tr("copied"), state.familyCode, "success"); },
+    "cfg-connect": function () {
+      var cfg = parseCfgText(($("cfg-text") || {}).value);
+      if (!cfg) { toast(tr("cfgInvalid"), "", "danger"); return; }
+      localStorage.setItem(LS_CFG, JSON.stringify(clean(cfg)));
+      toast(tr("connecting"), "", "info");
+      setTimeout(function () { location.reload(); }, 500);
+    },
+    "cfg-disconnect": function () { localStorage.removeItem(LS_CFG); location.reload(); },
+    "join-code": function () {
+      var v = ($("join-code").value || "").trim().toUpperCase();
+      if (v.length < 12) { toast(tr("codeInvalid"), "", "warn"); return; }
+      if (!getCfg()) { toast(tr("needCloudFirst"), "", "warn"); return; }
+      stopCloud();
+      state = blankState(v);
+      seen = new Set();
+      saveLocal();
+      closeSheet();
+      renderAll();
+      startCloud();
+    },
+    "pin-save": function () {
+      var v = ($("pin-new").value || "").trim();
+      if (!/^\d{4}$/.test(v)) { toast(tr("pinInvalid"), "", "warn"); return; }
+      state.settings.pinHash = hashPin(v);
+      saveSettings();
+      closeSheet(); renderAll();
+      toast(tr("pinSaved"), "", "success");
+    },
+    "pin-remove": function () { state.settings.pinHash = ""; saveSettings(); closeSheet(); renderAll(); toast(tr("pinRemoved"), "", "info"); },
+    "pin-submit": pinSubmit,
+    "notif-enable": enableNotifs,
+    "notif-test": function () {
+      toast(tr("testTitle"), tr("testMsg"), "info", true);
+      try { if (navigator.vibrate) navigator.vibrate([150, 80, 150]); } catch (e) {}
+      systemNotify(tr("testTitle"), tr("testMsg"), "test", true);
+    },
+    "export": doExport,
+    "cleanup": function () {
+      var lim = Date.now() - 14 * 864e5, n = 0;
+      taskArr().forEach(function (t) {
+        if (t.status === "approved" && (t.approvedAt || t.due) < lim && t.prizeStatus !== "unlocked" && t.prizeStatus !== "claimed") { removeTask(t.id); n++; }
+      });
+      toast(fmt(tr("cleaned"), { n: n }), "", "success");
+    },
+    "reset": function () {
+      if (!confirm(tr("confirmReset"))) return;
+      localStorage.removeItem(LS_STATE);
+      localStorage.removeItem(LS_DEVICE);
+      location.reload();
+    },
+
+    "open-share": openShare,
+    "copy-link": function (b) { copyText(buildLink(b.dataset.role)); toast(tr("copied"), "", "success"); },
+    "wa-link": function (b) { window.open("https://wa.me/?text=" + encodeURIComponent(fmt(tr("waText"), { label: b.dataset.label, url: buildLink(b.dataset.role) })), "_blank", "noopener"); },
+    "native-share": function (b) { navigator.share({ title: tr("appTitle"), text: b.dataset.label, url: buildLink(b.dataset.role) }).catch(function () {}); },
+    "show-qr": function (b) { showQr(b.dataset.role); },
+
+    "open-notifs": openNotifs,
+    "clear-notifs": function () {
+      myNotifs().forEach(function (n) { delete state.notifications[n.id]; var r = rref("notifications/" + n.id); if (r) r.remove().catch(function () {}); });
+      saveLocal(); closeSheet(); renderBadge();
+    },
+    "goto-task": function (b) {
+      var id = b.dataset.id;
+      closeSheet();
+      if (!id || !state.tasks[id]) return;
+      if (isParent()) ui.pf = "all"; else ui.kf = "all";
+      renderAll();
+      setTimeout(function () {
+        var el = $("task-" + id);
+        if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("flash"); }
+      }, 60);
+    },
+    "load-samples": loadSamples
+  };
+
+  document.addEventListener("click", function (e) {
+    var z = e.target.closest ? e.target.closest("img[data-zoom]") : null;
+    if (z) { $("lightbox-img").src = z.src; $("lightbox").classList.remove("hidden"); return; }
+    if (e.target.id === "sheet") { closeSheet(); return; }
+    var b = e.target.closest ? e.target.closest("[data-action]") : null;
+    if (!b) return;
+    var fn = A[b.getAttribute("data-action")];
+    if (fn) { e.preventDefault(); fn(b, e); }
+  });
+
+  document.addEventListener("input", function (e) {
+    var el = e.target;
+    if (el.dataset && el.dataset.kfield) {
+      var k = ui.kidsDraft[+el.dataset.idx];
+      if (k) k[el.dataset.kfield] = el.value;
+    }
+  });
+
+  document.addEventListener("change", function (e) {
+    var inp = e.target;
+    if (inp.type !== "file" || !inp.files || !inp.files.length) return;
+    var kind = inp.dataset.upload, files = Array.prototype.slice.call(inp.files);
+    inp.value = "";
+    var imgErr = function () { toast(tr("photoErr"), "", "danger"); };
+    if (kind === "avatar") {
+      var i = +inp.dataset.idx;
+      compressImage(files[0], 200, 0.8, true).then(function (d) {
+        if (ui.kidsDraft[i]) { ui.kidsDraft[i].photo = d; renderKidsEditor(); toast(tr("photoReady"), "", "success"); }
+      }).catch(imgErr);
+    } else if (kind === "assign" || kind === "submit") {
+      var arr = photoList(kind);
+      if (!arr) return;
+      var room = 4 - arr.length;
+      if (files.length > room) toast(tr("max4"), "", "warn");
+      files.slice(0, Math.max(0, room)).reduce(function (p, f) {
+        return p.then(function () { return compressImage(f, 1000, 0.6).then(function (d) { arr.push(d); renderPhotoArea(kind); }); });
+      }, Promise.resolve()).catch(imgErr);
+    } else if (kind === "import") {
+      readImport(files[0]);
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if (!$("lightbox").classList.contains("hidden")) $("lightbox").classList.add("hidden");
+      else if (ui.sheet) closeSheet();
+      return;
+    }
+    if (e.key !== "Enter") return;
+    if (e.target.id === "chat-text") { e.preventDefault(); sendChat(); }
+    else if (e.target.id === "pin-in") { e.preventDefault(); pinSubmit(); }
+  });
+
+  document.addEventListener("pointerdown", function () {
+    try { var C = window.AudioContext || window.webkitAudioContext; if (C) { audioCtx = audioCtx || new C(); audioCtx.resume(); } } catch (e) {}
+  }, { once: true });
+
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") renderAll(); });
+
+  /* ================================ START ================================ */
+  $("favicon").href = ICON;
+  applyUrl();
+  Object.keys(state.notifications).forEach(function (id) { seen.add(id); });
+  if (device.role !== "parent" && !device.lockedKid && !findKid(device.role)) device.role = "parent";
+  if (notifPerm() === "granted") registerSW();
+  saveLocal();
+  renderAll();
+  startCloud();
+  setInterval(renderAll, 60000);
+})();
+</script>
+</body>
+</html>
