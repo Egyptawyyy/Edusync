@@ -393,7 +393,7 @@
       shareFile: "⚠️ The app is opened from phone storage (file://). Upload it to a website (e.g. GitHub Pages) so links work on other phones.",
       coParent: "Co-parent (Mom / Dad)", coParentSub: "Full parent control", kidPhone: "{name}'s phone",
       copy: "Copy", share: "Share", copied: "Link copied", qrFail: "QR code needs internet",
-      waText: "📚 EduSync Family — {label}\nOpen your tasks here: {url}",
+      waText: "📚 EduSync Family — {label}\nOpen your tasks here: {url}\n📲 Alerts when the app is closed: install the free ntfy app and subscribe to: {ntfy}",
       notifsTitle: "🔔 Notifications", clear: "Clear", noNotifs: "No notifications yet.", newNotifsSummary: "You have {n} new notification(s)",
       cloudErr: "Sync problem", cloudLoadErr: "Couldn't load Firebase (check internet).",
       storageFull: "Phone storage is full", storageFullMsg: "Too many photos saved on this phone. Turn on live sync or delete old tasks.",
@@ -411,7 +411,15 @@
       n_postponed_t: "⏸ {kid} asks to postpone", n_postponed_m: "{title}: {reason}",
       n_claimed_t: "🎁 {kid} is using a prize", n_claimed_m: "{prize}",
       n_msg_t: "💬 {from}", n_msg_m: "{text}",
-      n_comment_t: "💬 {from} • {title}", n_comment_m: "{text}"
+      n_comment_t: "💬 {from} • {title}", n_comment_m: "{text}",
+      ntfyBtn: "📲 Alerts when app is closed", ntfyTitle: "📲 Alerts even when the app is closed",
+      ntfy1: "Install the free “ntfy” app:", ntfy2: "Open ntfy → tap + → paste this name → Subscribe:",
+      ntfy3: "Done! Tap “Send test” to check it works.", ntfyOpen: "Open in ntfy", ntfyTest: "📨 Send test",
+      ntfySent: "Test sent — check your phone notifications", ntfyFail: "Couldn't reach ntfy.sh (check internet)",
+      ntfyPrivate: "🔒 Keep this name private — anyone who has it can read these alerts.",
+      ntfyTestTitle: "✅ EduSync alerts work!", ntfyTestMsg: "You'll get alerts here even when the app is closed.",
+      s_ntfy: "📲 Phone alerts (ntfy)", ntfyIsOn: "On ✅ — alerts are sent to each phone's ntfy app", ntfyIsOff: "Off",
+      ntfyTurnOff: "Turn off", ntfyTurnOn: "Turn on", ntfySetupMine: "Set up this phone", ntfyTopicLbl: "ntfy name"
     },
     ar: {
       appTitle: "إيديو سينك العائلة", appSub: "المدرسة • الدروس • الواجبات • الجوائز",
@@ -487,7 +495,7 @@
       shareFile: "⚠️ التطبيق مفتوح من ذاكرة الهاتف (file://). ارفعه على موقع (مثل GitHub Pages) لتعمل الروابط على الهواتف الأخرى.",
       coParent: "الوالد الآخر (ماما / بابا)", coParentSub: "تحكم كامل", kidPhone: "هاتف {name}",
       copy: "نسخ", share: "مشاركة", copied: "تم نسخ الرابط", qrFail: "رمز QR يحتاج إنترنت",
-      waText: "📚 إيديو سينك العائلة — {label}\nافتح مهامك من هنا: {url}",
+      waText: "📚 إيديو سينك العائلة — {label}\nافتح مهامك من هنا: {url}\n📲 للتنبيهات والتطبيق مقفول: نزّل تطبيق ntfy المجاني واشترك في: {ntfy}",
       notifsTitle: "🔔 التنبيهات", clear: "مسح", noNotifs: "لا توجد تنبيهات بعد.", newNotifsSummary: "لديك {n} تنبيه جديد",
       cloudErr: "مشكلة في المزامنة", cloudLoadErr: "تعذّر تحميل Firebase (تحقق من الإنترنت).",
       storageFull: "ذاكرة الهاتف ممتلئة", storageFullMsg: "صور كثيرة محفوظة على الهاتف. فعّل المزامنة أو احذف المهام القديمة.",
@@ -497,7 +505,15 @@
       n_newTask_t: "📚 مهمة جديدة", n_approved_t: "🌟 تم التأكيد! +{stars}⭐", n_returned_t: "🔄 أعد المهمة من فضلك",
       n_remind_t: "⏰ تذكير", n_remind_m: "أكمل من فضلك: {title}", n_postponeOk_t: "📅 تم قبول الموعد الجديد", n_postponeNo_t: "⏳ التزم بالموعد الأصلي",
       n_started_t: "▶️ {kid} بدأ مهمة", n_done_t: "✅ {kid} أنهى مهمة", n_postponed_t: "⏸ {kid} يطلب التأجيل",
-      n_claimed_t: "🎁 {kid} يستخدم جائزة", n_msg_t: "💬 {from}", n_comment_t: "💬 {from} • {title}"
+      n_claimed_t: "🎁 {kid} يستخدم جائزة", n_msg_t: "💬 {from}", n_comment_t: "💬 {from} • {title}",
+      ntfyBtn: "📲 تنبيهات والتطبيق مقفول", ntfyTitle: "📲 تنبيهات حتى والتطبيق مقفول",
+      ntfy1: "نزّل تطبيق «ntfy» المجاني:", ntfy2: "افتح ntfy ← اضغط + ← الصق الاسم ده ← Subscribe:",
+      ntfy3: "خلاص! اضغط «إرسال تجربة» للتأكد.", ntfyOpen: "فتح في ntfy", ntfyTest: "📨 إرسال تجربة",
+      ntfySent: "تم إرسال التجربة — شوف إشعارات الموبايل", ntfyFail: "تعذّر الوصول إلى ntfy.sh (تأكد من الإنترنت)",
+      ntfyPrivate: "🔒 خلّي الاسم ده سري — أي حد معاه يقدر يقرأ التنبيهات.",
+      ntfyTestTitle: "✅ تنبيهات EduSync شغالة!", ntfyTestMsg: "هتوصلك التنبيهات هنا حتى والتطبيق مقفول.",
+      s_ntfy: "📲 تنبيهات الموبايل (ntfy)", ntfyIsOn: "مفعّلة ✅ — التنبيهات بتتبعت لتطبيق ntfy على كل موبايل", ntfyIsOff: "متوقفة",
+      ntfyTurnOff: "إيقاف", ntfyTurnOn: "تشغيل", ntfySetupMine: "تجهيز هذا الهاتف", ntfyTopicLbl: "اسم ntfy"
     }
   };
 
@@ -732,6 +748,7 @@
       CLOUD_KEYS.forEach(function (k) {
         cloud.ref.child(k).on("value", function (s) { onPart(k, s.val()); }, onCloudError);
       });
+      recordLang();
     }).catch(function (e) {
       if (!window.firebase) { setSync("error"); toast(tr("cloudErr"), tr("cloudLoadErr"), "danger"); }
       else onCloudError(e);
@@ -860,6 +877,7 @@
     seen.add(n.id);
     var r = rref("notifications/" + n.id);
     if (r) r.set(clean(n)).catch(cloudErr);
+    pushNtfy(n);
     var all = Object.keys(state.notifications).map(function (k) { return state.notifications[k]; }).sort(function (a, b) { return b.at - a.at; });
     all.slice(80).forEach(function (old) {
       delete state.notifications[old.id];
@@ -869,6 +887,54 @@
     saveLocal();
     scheduleRender();
   }
+  /* ----- ntfy: real phone push even when the app is closed (free, no server) ----- */
+  function ntfyTopic(role) {
+    return ("edusync_" + state.familyCode.replace(/^FAM-/, "") + "_" + role).toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 64);
+  }
+  function trL(lang, k) { var d = I18N[lang] || I18N.en; return d[k] != null ? d[k] : (I18N.en[k] != null ? I18N.en[k] : k); }
+  function fmtL(lang, s, p) {
+    return String(s).replace(/\{(\w+)\}/g, function (m, k) {
+      var v = p ? p[k] : "";
+      if (v === "@parent") return trL(lang, "parentName");
+      return v == null ? "" : v;
+    });
+  }
+  function ntfySend(role, title, message, priority) {
+    var body = { topic: ntfyTopic(role), title: title, message: message || title, priority: priority || 3 };
+    if (location.protocol === "https:") body.click = buildLink(role);
+    return fetch("https://ntfy.sh/", { method: "POST", body: JSON.stringify(body) });
+  }
+  function pushNtfy(n) {
+    if (state.settings.ntfy === false) return;
+    var lang = (state.settings.langs || {})[n.target] || device.lang;
+    var p = n.params || {};
+    var title = fmtL(lang, trL(lang, "n_" + n.key + "_t"), p);
+    var msg = fmtL(lang, trL(lang, "n_" + n.key + "_m"), p);
+    var prio = (n.key === "newTask" || n.key === "remind" || n.key === "done") ? 4 : 3;
+    try { ntfySend(n.target, title, msg, prio).catch(function () {}); } catch (e) {}
+  }
+  function recordLang() {
+    var role = currentRole();
+    state.settings.langs = state.settings.langs || {};
+    state.settings.langs[role] = device.lang;
+    var r = rref("settings/langs/" + role);
+    if (r) r.set(device.lang).catch(function () {});
+  }
+  function openNtfy() {
+    var role = currentRole(), topic = ntfyTopic(role);
+    var who = role === "parent" ? tr("parentName") : kidName(role);
+    openSheet(sheetHead(tr("ntfyTitle"), who) +
+      '<div class="set-sec"><div class="b">1. ' + esc(tr("ntfy1")) + '</div><div class="row wrap">' +
+      '<a class="btn btn-sm btn-ghost" href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener"> iPhone</a>' +
+      '<a class="btn btn-sm btn-ghost" href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">🤖 Android</a></div></div>' +
+      '<div class="set-sec"><div class="b">2. ' + esc(tr("ntfy2")) + '</div><div class="row wrap"><code style="font-size:13px">' + esc(topic) + "</code>" +
+      '<button type="button" class="btn btn-sm btn-primary" data-action="ntfy-copy">📋 ' + esc(tr("copy")) + "</button>" +
+      '<a class="btn btn-sm btn-ghost" href="ntfy://ntfy.sh/' + esc(topic) + '">' + esc(tr("ntfyOpen")) + "</a></div>" +
+      '<div class="muted-sm">' + esc(tr("ntfyPrivate")) + "</div></div>" +
+      '<div class="set-sec"><div class="b">3. ' + esc(tr("ntfy3")) + '</div><button type="button" class="btn btn-success" data-action="ntfy-test">' + esc(tr("ntfyTest")) + "</button></div>",
+      { type: "ntfy" });
+  }
+
   function nTitle(n) { return fmt(tr("n_" + n.key + "_t"), n.params || {}); }
   function nMsg(n) { return fmt(tr("n_" + n.key + "_m"), n.params || {}); }
   function myNotifs() {
@@ -1095,7 +1161,7 @@
     h += '<div class="parent-actions"><button type="button" class="btn btn-primary" data-action="open-assign">' + esc(tr("assignBtn")) + "</button>" +
       '<button type="button" class="btn btn-ghost" data-action="open-message">' + esc(tr("messageBtn")) + "</button>" +
       '<button type="button" class="btn btn-ghost" data-action="open-kids">' + esc(tr("kidsBtn")) + "</button>" +
-      (notifPerm() === "default" ? '<button type="button" class="btn btn-warning" data-action="notif-enable">' + esc(tr("enableAlerts")) + "</button>" : "") +
+      (state.settings.ntfy !== false ? '<button type="button" class="btn btn-warning" data-action="open-ntfy">' + esc(tr("ntfyBtn")) + "</button>" : "") +
       (all.length === 0 ? '<button type="button" class="btn btn-warning" data-action="load-samples">' + esc(tr("sampleBtn")) + "</button>" : "") + "</div></div>";
 
     if (state.kids.length) {
@@ -1157,7 +1223,7 @@
 
     var perm = notifPerm();
     h += '<div class="kid-actions"><button type="button" class="btn btn-primary" data-action="open-message">💬 ' + esc(tr("msgParentBtn")) + "</button>" +
-      (perm === "default" || perm === "unsupported" ? '<button type="button" class="btn btn-warning" data-action="notif-enable">🔔 ' + esc(tr("enableNotifBtn")) + "</button>" : "") + "</div>";
+      (state.settings.ntfy !== false ? '<button type="button" class="btn btn-warning" data-action="open-ntfy">' + esc(tr("ntfyBtn")) + "</button>" : "") + "</div>";
 
     var prizes = mine.filter(function (t) { return t.prize && t.status === "approved" && (t.prizeStatus === "unlocked" || t.prizeStatus === "claimed"); });
     h += '<div class="wallet-card"><div class="row" style="justify-content:space-between"><div class="wallet-h">🏆 ' + esc(tr("myPrizes")) + '</div><span class="wallet-count">' + prizes.length + '</span></div><div class="wallet-scroll">' +
@@ -1599,6 +1665,9 @@
       (perm === "unsupported" ? '<div class="muted-sm">' + esc(tr("notifIos")) + "</div>" : "") +
       '<div class="row">' + (perm === "default" ? '<button type="button" class="btn btn-sm btn-primary" data-action="notif-enable">' + esc(tr("enableNotifBtn")) + "</button>" : "") +
       '<button type="button" class="btn btn-sm btn-ghost" data-action="notif-test">' + esc(tr("testNotif")) + "</button></div></div>";
+    h += '<div class="set-sec"><div class="set-h">' + esc(tr("s_ntfy")) + '</div><div class="muted-sm">' + esc(state.settings.ntfy === false ? tr("ntfyIsOff") : tr("ntfyIsOn")) + "</div>" +
+      '<div class="row wrap">' + (state.settings.ntfy !== false ? '<button type="button" class="btn btn-sm btn-primary" data-action="open-ntfy">' + esc(tr("ntfySetupMine")) + "</button>" : "") +
+      (p ? '<button type="button" class="btn btn-sm btn-ghost" data-action="ntfy-toggle">' + esc(state.settings.ntfy === false ? tr("ntfyTurnOn") : tr("ntfyTurnOff")) + "</button>" : "") + "</div></div>";
     if (p) {
       h += '<div class="set-sec"><div class="set-h">' + esc(tr("s_backup")) + '</div><div class="row wrap"><button type="button" class="btn btn-sm btn-ghost" data-action="export">⬇️ ' + esc(tr("exportBtn")) + "</button>" +
         '<label class="btn btn-sm btn-ghost">⬆️ ' + esc(tr("importBtn")) + '<input type="file" accept="application/json,.json" data-upload="import" style="display:none"></label></div>' +
@@ -1638,6 +1707,7 @@
         '<button type="button" class="btn btn-sm btn-success" data-action="wa-link" data-role="' + id + '" data-label="' + lbl + '">WhatsApp</button>' +
         (navigator.share ? '<button type="button" class="btn btn-sm btn-ghost" data-action="native-share" data-role="' + id + '" data-label="' + lbl + '">📤 ' + esc(tr("share")) + "</button>" : "") +
         '<button type="button" class="btn btn-sm btn-ghost" data-action="show-qr" data-role="' + id + '">▦ QR</button></div>' +
+        (state.settings.ntfy !== false ? '<div class="row wrap"><span class="muted-sm">📲 ' + esc(tr("ntfyTopicLbl")) + ':</span><code style="font-size:11px">' + esc(ntfyTopic(tg.id)) + '</code><button type="button" class="btn btn-sm btn-ghost" data-action="ntfy-copy-role" data-role="' + id + '">📋</button></div>' : "") +
         '<div class="qr-box hidden" id="qr-' + id + '"></div></div>';
     }).join("");
     openSheet(h, { type: "share" });
@@ -1728,7 +1798,17 @@
   var A = {
     "close-sheet": closeSheet,
     "close-lightbox": function () { $("lightbox").classList.add("hidden"); },
-    "toggle-lang": function () { device.lang = device.lang === "en" ? "ar" : "en"; saveDevice(); renderAll(); },
+    "toggle-lang": function () { device.lang = device.lang === "en" ? "ar" : "en"; saveDevice(); recordLang(); saveLocal(); renderAll(); },
+    "open-ntfy": openNtfy,
+    "ntfy-copy": function () { copyText(ntfyTopic(currentRole())); toast(tr("copied"), ntfyTopic(currentRole()), "success"); },
+    "ntfy-copy-role": function (b) { copyText(ntfyTopic(b.dataset.role)); toast(tr("copied"), ntfyTopic(b.dataset.role), "success"); },
+    "ntfy-test": function () {
+      var role = currentRole();
+      ntfySend(role, tr("ntfyTestTitle"), tr("ntfyTestMsg"), 4)
+        .then(function (r) { toast(r.ok ? tr("ntfySent") : tr("ntfyFail"), "", r.ok ? "success" : "danger"); })
+        .catch(function () { toast(tr("ntfyFail"), "", "danger"); });
+    },
+    "ntfy-toggle": function () { state.settings.ntfy = state.settings.ntfy === false; saveSettings(); openSettings(); },
     "switch-role": function (b) {
       var r = b.dataset.role;
       if (r === "parent" && device.role !== "parent" && state.settings.pinHash) {
@@ -1882,7 +1962,7 @@
 
     "open-share": openShare,
     "copy-link": function (b) { copyText(buildLink(b.dataset.role)); toast(tr("copied"), "", "success"); },
-    "wa-link": function (b) { window.open("https://wa.me/?text=" + encodeURIComponent(fmt(tr("waText"), { label: b.dataset.label, url: buildLink(b.dataset.role) })), "_blank", "noopener"); },
+    "wa-link": function (b) { window.open("https://wa.me/?text=" + encodeURIComponent(fmt(tr("waText"), { label: b.dataset.label, url: buildLink(b.dataset.role), ntfy: ntfyTopic(b.dataset.role) })), "_blank", "noopener"); },
     "native-share": function (b) { navigator.share({ title: tr("appTitle"), text: b.dataset.label, url: buildLink(b.dataset.role) }).catch(function () {}); },
     "show-qr": function (b) { showQr(b.dataset.role); },
 
